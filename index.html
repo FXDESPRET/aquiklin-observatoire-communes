@@ -21,7 +21,7 @@ window.OC_CONFIG = {
   SB_URL: "https://dnunawdqljlvkhwvwxxa.supabase.co",
   SB_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudW5hd2RxbGpsdmtod3Z3eHhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NzQ1MzgsImV4cCI6MjA5MjI1MDUzOH0.4m_Cm8T2OcGs43FX3aWu6ZvDUev_Y-qjxmWbSkvUaRQ",   // clé publique « anon » (la même que dans l'Observatoire)
   AUTH_STORAGE_KEY: "aquiklin-oc-auth",       // distinct de l'Observatoire actuel
-  VERSION: "0.9.1 – élus proposés",
+  VERSION: "0.10.0 – analyse intégrée",
   RAPPORT_BASE: "https://rapport.aquiklin.be"
 };
 </script>
@@ -132,6 +132,9 @@ button.primary,.btn.primary{background:#97D700!important;border-color:#97D700!im
 .cherche{display:flex;gap:10px;align-items:center}.cherche i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:#97D700;animation:tourne 1s linear infinite;flex:none}@keyframes tourne{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.cherche i{animation:none}}
 .propos,.propose{grid-column:1/-1;margin:0}.faire .large{flex:1}.faire textarea{min-height:110px}
 .row.cc{flex-wrap:nowrap}
+iframe.moteur{position:fixed;left:-3000px;top:0;width:1100px;height:750px;border:0;visibility:hidden}
+.jauge{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.jauge i{display:block;height:100%;background:#97D700;border-radius:6px;transition:width .5s}.ana .jauge{margin:14px 0 10px}.ana p{font-size:16px}.ana p.small{font-size:14px}
+#bandeau{display:flex;align-items:center;gap:14px;padding:9px 18px;background:#333F48;color:#fff;text-decoration:none;font-size:14px;flex-wrap:wrap}#bandeau .jauge{flex:0 1 220px;height:8px;background:#56636D}
 </style>
 </head>
 <body>
@@ -1068,19 +1071,21 @@ const COMMUNE = ins => COMMUNES.find(c => c[0] === ins);
 TAB.pilotes = false;
 const ETAPES = [["analyse","Analyser les étangs"],["sites","Vérifier les sites"],["contacts","Choisir l'élu"],["courriels","Préparer le mail"],["suivi","Envoyer et suivre"]];
 const sansAccent = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-']/g," ");
+const de = n => /^[aeiouyhéèêîïôâ]/i.test(n) && !/^(Ham|Han|Hast|Hav|Hél|Hen|Her|Hér|Heu|Hon|Hot|Hou|Huy)/.test(n) ? "d'" + n : "de " + n;
 const pl = (n, un, plus) => `${fmt(n)} ${n > 1 ? plus : un}`;
 const domaineDe = u => { try{ const h = new URL(/^https?:/.test(u) ? u : "https://" + u).hostname.replace(/^www\./,"").split("."); return h.length > 1 ? h[h.length-2] : null; }catch(e){ return null; } };
 const contactPret = (k, site) => !!(k.actif && !k.opposition_contact && k.fonction === "Échevin" && k.verifie && k.genre && k.genre_verifie && k.competence_courrier && k.competence_verifiee
   && k.email && k.email_verifie && k.email_source_url && site && domaineDe(k.email_source_url) === domaineDe(site));
 let PARC = { contacts: [], mails: [] };
+const FAIT = new Set();   // communes analysées jusqu'au bout pendant cette session
 
 // première étape qui n'est pas terminée
 function etapeDe(p, contacts, mails, site, sites){
   const init = mails.filter(m => m.statut !== "annulé" && m.type_message !== "relance");
   if(init.some(m => ["validé","envoyé"].includes(m.statut))) return 5;
   const n = (p && p.detectes) || 0;
-  if(!n || p.a_verifier === n) return 1;
-  if(sites && sites.filter(s => s.situation).length < sites.length * .8) return 1;
+  if(!n) return 1;
+  if(!FAIT.has(p.commune_ins) && (p.a_verifier === n || (sites && sites.filter(s => s.situation).length < sites.length * .7))) return 1;
   if(p.sites_a_verifier_visuellement > 0) return 2;
   if(!contacts.some(k => contactPret(k, site))) return 3;
   return 4;
@@ -1132,7 +1137,7 @@ async function viewAccueil(){
       return { ...c, p, mm, e: etapeDe(p, km, mm, c.site_web) }; });
     suivi = Object.fromEntries(lignes.map(l => [l.commune_ins, l])); dessine();
     const reste = l => { const m = l.mm.find(x => x.statut !== "annulé" && x.type_message !== "relance");
-      return l.e === 1 ? (l.p.detectes ? "Analyse à terminer dans l'Observatoire" : "Étangs à analyser")
+      return l.e === 1 ? (l.p.detectes ? "Analyse à terminer" : "Étangs à analyser")
         : l.e === 2 ? pl(l.p.sites_a_verifier_visuellement, "site à vérifier", "sites à vérifier")
         : l.e === 3 ? "Élu et adresse e-mail à vérifier" : l.e === 4 ? (m ? "Mail en brouillon à finir" : "Mail à préparer")
         : m && m.statut === "envoyé" ? "Envoyé le " + dateFr(m.envoye_le) : "Mail prêt à envoyer"; };
@@ -1155,6 +1160,7 @@ async function viewCommune(ins, onglet){
     <h1>${esc(COM.nom)} <span class="muted prv">${esc((COM.province||"").replace(/^Province (de |du )/,""))}</span></h1>
     <nav class="etapes" id="otabs" aria-label="Étapes"></nav><div id="consigne"></div><div id="ocontent"></div>`;
   if(!SITES.length){ $("#ocontent").innerHTML = `<p class="muted">Recherche des étangs déjà analysés…</p>`; try{ await transfert(); }catch(er){} if(!$("#otabs")) return; }
+  if(etapeActuelle() === 1 && !FAIT.has(ins) && !ECHEC[ins] && !(ANA && ANA.ins !== ins && ATTENTE.includes(ins))) lanceAnalyse(ins);   // la commune est choisie : l'analyse part toute seule
   const e = etapeActuelle(), t = onglet && (ETAPES.some(x => x[0] === onglet) || onglet === "engagements") ? onglet : ETAPES[e-1][0];
   showOnglet(t);
 }
@@ -1174,8 +1180,46 @@ async function transfert(){
   const ins = COM.commune_ins, avant = SITES.length; await ajouteStations(); await DB.rpc("oc_qualifier_et_exclure", { p_ins: ins });
   await chargeCommune(ins, COMMUNE(ins)); return SITES.length - avant;
 }
-// au retour de l'Observatoire, les étangs sont récupérés sans rien demander
-window.addEventListener("focus", async () => { if(!ATTEND || ONGLET !== "analyse" || !$("#recup") || $("#recup").disabled) return; $("#recup").click(); });
+/* ---- analyse des images, en arrière-plan : moteur de l'Observatoire dans un cadre caché ---- */
+let ANA = null; const ATTENTE = [], ECHEC = {};
+function lanceAnalyse(ins){
+  if(ANA && ANA.ins === ins || ATTENTE.includes(ins)) return; delete ECHEC[ins];
+  if(ANA){ ATTENTE.push(ins); return dessineAnalyse(); }
+  const ref = COMMUNE(ins); if(!ref) return;
+  const f = document.createElement("iframe"); f.className = "moteur"; f.title = "Analyse des images"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+  ANA = { ins, nom: ref[1], pct: 1, texte: "Préparation…", f, t: Date.now() }; f.src = "/moteur.html#commune=" + ins + "&province=" + ref[2]; document.body.appendChild(f); dessineAnalyse();
+}
+// « Visé (1/1) · analyse des images récentes : 12/41 plans d'eau · ~2 min » → avancement global et phrase simple
+function lireAvance(x){
+  const m = String(x).match(/(\d+)\/(\d+)(?: plans d'eau)?(?: · (~\S+ min))?$/), p = m && +m[2] ? +m[1] / +m[2] : 0;
+  if(/recensement/.test(x)) return [4, "Recherche des étangs sur la carte de la Région…"];
+  if(/localisation/.test(x)) return [5 + p * 15, `Localisation des étangs : ${m ? m[1] + " sur " + m[2] : ""}`];
+  if(/images récentes/.test(x)) return [20 + p * 55, `Lecture des images aériennes : ${m ? m[1] + " sur " + m[2] + " étangs" : ""}${m && m[3] && !/\?/.test(m[3]) ? ", encore " + m[3].replace("~","environ ") : ""}`];
+  if(/historique/.test(x)) return [75 + p * 20, `Évolution depuis 2006 : ${m ? m[1] + " sur " + m[2] + " étangs" : ""}`];
+  if(/Enregistrement|Envoi/.test(x)) return [96, "Enregistrement des résultats…"];
+  return null;
+}
+window.addEventListener("message", async ev => {
+  if(ev.origin !== location.origin || !ev.data || ev.data.source !== "aq-moteur" || !ANA || ev.source !== ANA.f.contentWindow || ev.data.ins !== ANA.ins) return;
+  const { etat, texte } = ev.data, ins = ANA.ins, nom = ANA.nom; ANA.t = Date.now();
+  if(etat === "avance"){ const v = lireAvance(texte); if(v){ ANA.pct = Math.max(ANA.pct, v[0]); ANA.texte = v[1]; dessineAnalyse(); } return; }
+  ANA.f.remove(); ANA = null;
+  if(etat === "erreur"){ ECHEC[ins] = texte; toast(`L'analyse ${de(nom)} s'est arrêtée.`, "ko"); }
+  else{
+    if(etat === "fini") FAIT.add(ins);
+    try{ if(COM && COM.commune_ins === ins && $("#otabs")){ await transfert(); dessineEtapes(); consigne(); if(ONGLET === "analyse") showOnglet(etapeActuelle() === 2 ? "sites" : etapeActuelle() === 3 ? "contacts" : "analyse"); }
+      else { await ajouteStations(); await DB.rpc("oc_qualifier_et_exclure", { p_ins: ins }); }
+      toast(etat === "fini" ? `Analyse ${de(nom)} terminée` : `Analyse ${de(nom)} interrompue`, etat === "fini" ? "ok" : ""); }catch(e){ ECHEC[ins] = errMsg(e); toast(errMsg(e), "ko"); }
+  }
+  dessineAnalyse(); if(ATTENTE.length) lanceAnalyse(ATTENTE.shift());
+});
+setInterval(() => { if(ANA && Date.now() - ANA.t > 180000){ const i = ANA.ins; ANA.f.remove(); ANA = null; ECHEC[i] = "le service cartographique de la Région ne répond plus"; dessineAnalyse(); if(ATTENTE.length) lanceAnalyse(ATTENTE.shift()); } }, 15000);
+window.addEventListener("beforeunload", e => { if(ANA) e.preventDefault(); });
+function dessineAnalyse(){
+  let b = $("#bandeau"); if(ANA){ if(!b){ b = document.createElement("a"); b.id = "bandeau"; document.querySelector("header").after(b); } b.href = "#/commune/" + ANA.ins + "/analyse";
+    b.innerHTML = `<b>Analyse ${esc(de(ANA.nom))}</b><span class="jauge"><i style="width:${ANA.pct.toFixed(0)}%"></i></span><span>${esc(ANA.texte)}</span>`; } else if(b) b.remove();
+  if(ONGLET === "analyse" && COM && $("#anaz") && $("#otabs")) ongletAnalyse();
+}
 function dessineEtapes(){
   if(!$("#otabs")) return; const e = etapeActuelle();
   $("#otabs").innerHTML = ETAPES.map(([k,l], i) => `<button type="button" data-t="${k}" class="${i+1<e?"ok":""}${k===ONGLET?" on":""}" ${k===ONGLET?'aria-current="step"':""}><i>${i+1<e?"✓":i+1}</i><span>${l}</span></button>`).join("");
@@ -1208,23 +1252,22 @@ function showOnglet(t){
   ({ analyse: ongletAnalyse, sites: ongletSitesGuide, contacts: ongletContactsGuide, engagements: ongletEngagements, courriels: ongletCourriels, suivi: ongletSuivi })[t]();
 }
 
-/* ---- étape 1 : analyse dans l'Observatoire, puis transfert ---- */
+/* ---- étape 1 : l'outil analyse lui-même les images ---- */
 function ongletAnalyse(){
-  const ref = COMMUNE(COM.commune_ins), n = SITES.length, a = SITES.filter(s => s.situation).length, p = COM.prio || {}, e = etapeActuelle();
-  const lien = "https://observatoire.aquiklin.be/#commune=" + encodeURIComponent(COM.commune_ins) + (ref ? "&province=" + ref[2] : "");
-  $("#ocontent").innerHTML = `${n ? `<div class="kpi" style="margin-bottom:14px"><div><b>${fmt(n)}</b>étangs repérés</div><div><b>${fmt(a)}</b>analysés</div><div><b>${fmt(p.publics)}</b>publics ou probables</div><div><b>${fmt(p.publics_probleme)}</b>publics à problème</div></div>` : ""}
-    ${e > 1 ? `<div class="cons ok"><p><b>Étape terminée.</b> Les étangs de ${esc(COM.nom)} sont dans l'outil.</p><button class="primary" id="suite1">${e > 2 ? `Aller à l'étape ${e}` : "2. Vérifier les sites"}</button></div>` : n && a < n ? `<div class="cons att"><p>${pl(n - a, "étang n'est pas encore analysé", "étangs ne sont pas encore analysés")}. Relancez l'analyse dans l'Observatoire, puis récupérez de nouveau les étangs.</p></div>` : ""}
-    <div class="card"><ol class="faire">
-      <li><div><b>Ouvrez l'Observatoire</b><p>Il s'ouvre dans un nouvel onglet, avec ${esc(COM.nom)} déjà choisie. Cliquez sur « ▶ Analyser la commune » et gardez l'onglet ouvert jusqu'à la fin. Une grande commune peut prendre longtemps.</p><a id="ouvre" class="btn ${e===1?"primary":""}" href="${lien}" target="_blank" rel="noopener">Ouvrir l'Observatoire ↗</a></div></li>
-      <li><div><b>Revenez ici</b><p>Les étangs sont récupérés tout seuls à votre retour. Vos vérifications sont toujours conservées.</p><button id="recup">Récupérer maintenant</button> <span id="recmsg" class="small"></span></div></li></ol></div>`;
-  if($("#suite1")) $("#suite1").onclick = () => showOnglet(ETAPES[(e > 2 ? e : 2) - 1][0]);
-  $("#ouvre").onclick = () => { ATTEND = true; };
-  $("#recup").onclick = async () => { const b = $("#recup"); b.disabled = true; $("#recmsg").textContent = "Transfert en cours…";
-    try{
-      const n = await transfert(), e2 = etapeActuelle();
-      if(!SITES.length){ $("#recmsg").textContent = "Aucun étang reçu pour l'instant : l'analyse n'est pas terminée."; b.disabled = false; return; }
-      ATTEND = false; toast(n > 0 ? pl(n, "étang ajouté", "étangs ajoutés") : "Les données sont à jour", "ok"); showOnglet(e2 > 1 && e2 < 4 ? ETAPES[e2-1][0] : "analyse");
-    }catch(er){ toast(errMsg(er), "ko"); b.disabled = false; $("#recmsg").textContent = ""; } };
+  const ins = COM.commune_ins, n = SITES.length, a = SITES.filter(s => s.situation).length, p = COM.prio || {}, e = etapeActuelle(), moi = ANA && ANA.ins === ins, att = ATTENTE.includes(ins), ko = ECHEC[ins];
+  const elu = PARC.contacts.some(k => contactPret(k, COM.site_web));
+  $("#ocontent").innerHTML = `<div id="anaz">${moi ? `<div class="card ana"><h2>L'outil analyse les images aériennes ${esc(de(COM.nom))}</h2><div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ANA.pct.toFixed(0)}"><i style="width:${ANA.pct.toFixed(0)}%"></i></div><p>${esc(ANA.texte)}</p>
+        <p class="small muted">Vous n'avez rien à faire. L'étape suivante s'ouvre toute seule. Gardez cette page ouverte.</p><p class="row">${elu ? "" : `<button class="primary" id="versElu">Choisir l'élu en attendant</button>`}<button id="stopA">Arrêter</button></p></div>`
+    : att ? `<div class="card"><h2>En attente</h2><p>L'analyse ${esc(de(COM.nom))} commencera après celle ${esc(ANA ? de(ANA.nom) : "de la commune en cours")}.</p></div>`
+    : ko ? `<div class="cons att"><p><b>L'analyse s'est arrêtée.</b> ${ko === "connexion" ? "Votre connexion a expiré : déconnectez-vous puis reconnectez-vous." : esc(ko)}. Ce qui est déjà analysé est conservé.</p><button class="primary" id="goA">Reprendre l'analyse</button></div>`
+    : n && e > 1 ? `<div class="cons ok"><p><b>Étape terminée.</b> Les étangs ${esc(de(COM.nom))} sont analysés.</p><button class="primary" id="suite1">${e}. ${ETAPES[e-1][1]}</button></div>`
+    : !n && FAIT.has(ins) ? `<div class="cons att"><p>Aucun étang n'est repris pour ${esc(COM.nom)} dans la carte de la Région : il n'y a pas de rapport à proposer à cette commune.</p></div>`
+    : `<div class="card"><h2>Analyser les étangs ${esc(de(COM.nom))}</h2><p>L'outil cherche les étangs sur la carte de la Région et lit les images aériennes. Comptez de une à dix minutes selon la commune.</p><button class="primary grand" id="goA">Lancer l'analyse</button></div>`}
+    ${n ? `<div class="kpi" style="margin-bottom:14px"><div><b>${fmt(n)}</b>étangs repérés</div><div><b>${fmt(a)}</b>analysés</div><div><b>${fmt(p.publics)}</b>publics ou probables</div><div><b>${fmt(p.publics_probleme)}</b>publics à problème</div></div>` : ""}
+    ${n && !moi && !att && !ko ? `<p class="small"><button id="reA">Mettre l'analyse à jour</button></p>` : ""}</div>`;
+  const sur = (k, f) => { if($(k)) $(k).onclick = f; }, go = () => { lanceAnalyse(ins); ongletAnalyse(); };
+  sur("#goA", go); sur("#reA", go); sur("#suite1", () => showOnglet(ETAPES[e-1][0])); sur("#versElu", () => showOnglet("contacts"));
+  sur("#stopA", () => { ANA.f.contentWindow.postMessage("aq-stop", location.origin); ANA.texte = "Arrêt en cours…"; ongletAnalyse(); });
 }
 // stations d'épuration de toute la Wallonie : ajoutées une seule fois, pour écarter leurs bassins partout
 let STATIONS_OK = false;
@@ -1244,8 +1287,9 @@ function ongletSites(){   // la réponse à côté de l'image, la liste en desso
   if(!SITES.filter(FILTRES[FILTRE][1]).length) d.innerHTML = `<p class="muted">Aucun site à afficher ici. Choisissez un autre filtre dans la liste.</p>`;
 }
 function ongletSitesGuide(){ ongletSites(); const id = premierSite(); if(id) selectSite(id); }
-function propositionSite(s){ return s.verification_visuelle !== "à faire" ? null : /Station d'épuration à/.test(s.notes||"") ? null : ["actuel","recurrent"].includes(s.situation) ? "lentilles probables" : null; }
-function selectSite(id){ selectSiteBase(id); const s = SITES.find(x => x.obs_plan_eau_id === id), v = s && propositionSite(s); if(!v) return;
+function propositionSite(s){ return s.verification_visuelle !== "à faire" ? null : /Station d'épuration à/.test(s.notes||"") ? null : ["actuel","recurrent"].includes(s.situation) && s.vu_en_ete ? "lentilles probables" : null; }
+function selectSite(id){ selectSiteBase(id); const s = SITES.find(x => x.obs_plan_eau_id === id), v = s && propositionSite(s);
+  if(!v){ if(s && s.verification_visuelle === "à faire") $("#vbtns")?.insertAdjacentHTML("beforebegin", `<p class="small muted propos">${/Station d'épuration à/.test(s.notes||"") ? "Une station d'épuration est proche : vérifiez qu'il ne s'agit pas d'un de ses bassins." : s.situation === "historique" ? "Une végétation a été vue autrefois, plus sur les images récentes. Pas de proposition : à vous de juger." : "La végétation n'a pas été vue sur une image d'été : il peut s'agir d'un bassin à sec ou d'herbes. Pas de proposition : à vous de juger."}</p>`); return; }
   const b = [...document.querySelectorAll("#vbtns button")].find(x => x.dataset.v === v); if(!b) return; b.classList.add("primary","propose"); b.innerHTML = `Valider : ${esc(v)}`; b.parentNode.prepend(b);
   b.insertAdjacentHTML("beforebegin", `<p class="small muted propos">Proposition, d'après l'analyse des images${s.couverture_pct != null ? ` (couverture ${fmt(s.couverture_pct)} %)` : ""}. Regardez l'image, puis validez ou choisissez une autre réponse.</p>`); }
 const premierSite = () => { const el = document.querySelector("#slist .site"); return el && el.dataset.id; };
@@ -1323,7 +1367,7 @@ async function ongletContactsGuide(force){
       <p class="row"><button id="autre">Proposer un autre élu</button><button id="tous">Voir tous les contacts</button></p>`;
     $("#autre").onclick = () => ongletContactsGuide(true); $("#tous").onclick = tousContacts; return; }
   if(!PROP[ins]){
-    z.innerHTML = `<div class="card"><p class="cherche"><i></i> Lecture du site officiel de ${esc(COM.nom)}… Cela prend de quelques secondes à une demi-minute.</p></div>`;
+    z.innerHTML = `<div class="card"><p class="cherche"><i></i> Lecture du site officiel ${esc(de(COM.nom))}… Cela prend de quelques secondes à une demi-minute.</p></div>`;
     try{ await assureExiste(SITES_WEB[ins]); const r = await DB.fn("oc-lire-college", { commune_ins: ins }); PROP[ins] = { page: r.page, elus: lireCollege(r), raison: r.raison }; }
     catch(e){ PROP[ins] = { page: null, elus: [], raison: "erreur", detail: errMsg(e) }; }
     if(COM.commune_ins !== ins || ONGLET !== "contacts") return;
@@ -1416,7 +1460,7 @@ async function assureCommune(ins){ const c = COMMUNE(ins); if(!c) return; const 
 
 /* ---------------- aide ---------------- */
 function viewAide(){
-  const D = ["Ouvrez l'Observatoire depuis l'outil et lancez l'analyse de la commune. À votre retour, les étangs sont récupérés tout seuls.",
+  const D = ["L'analyse démarre toute seule quand vous choisissez une commune. L'outil cherche les étangs et lit les images aériennes. Gardez la page ouverte ; vous pouvez choisir l'élu pendant ce temps.",
     "Pour chaque étang signalé, l'outil propose une réponse : regardez l'image, puis validez ou corrigez. Les stations d'épuration proches sont écartées automatiquement.",
     "L'outil lit le site officiel de la commune et propose l'échevin le plus concerné, avec son adresse e-mail. Comparez avec le texte du site, corrigez si besoin et validez. Si le site ne se lit pas, un copier-coller de la page suffit.",
     "L'outil crée le rapport, son lien et le mail. Relisez, testez le lien et le bouton de contact, puis cliquez sur « PRÊT À ENVOYER ».",
