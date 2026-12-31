@@ -21,7 +21,7 @@ window.OC_CONFIG = {
   SB_URL: "https://dnunawdqljlvkhwvwxxa.supabase.co",
   SB_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRudW5hd2RxbGpsdmtod3Z3eHhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2NzQ1MzgsImV4cCI6MjA5MjI1MDUzOH0.4m_Cm8T2OcGs43FX3aWu6ZvDUev_Y-qjxmWbSkvUaRQ",   // clé publique « anon » (la même que dans l'Observatoire)
   AUTH_STORAGE_KEY: "aquiklin-oc-auth",       // distinct de l'Observatoire actuel
-  VERSION: "0.8.4 – pilote",
+  VERSION: "0.9.0 – toutes les communes",
   RAPPORT_BASE: "https://rapport.aquiklin.be"
 };
 </script>
@@ -113,6 +113,19 @@ tr.click:hover td{background:var(--soft);cursor:pointer}
 .wm{font-family:Montserrat,Arial,sans-serif;font-weight:800}.wm span{color:#97D700!important}#gate{background:#333F48!important}#gate .box{border-radius:10px}#gate button{background:#97D700!important;color:#333F48!important;border-color:#97D700!important;font-family:Montserrat,Arial,sans-serif;font-weight:700}#gate button:hover{background:#333F48!important;color:#fff!important}
 :root[data-theme="dark"]{--accent:#97D700;--accent2:#B5E94A;--accent-ink:#1F272C}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#97D700;--accent2:#B5E94A;--accent-ink:#1F272C}}
 button[type=submit],.btn-primary{background:#97D700!important;color:#333F48!important;border-color:#97D700!important;font-family:Montserrat,Arial,sans-serif;font-weight:700}
+/* parcours par étapes (31/12/2026) */
+.choix-com{display:grid;grid-template-columns:1fr 2fr;gap:14px}.choix-com input,.choix-com select{font-size:17px;padding:11px 12px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:14px;max-height:330px;overflow:auto}.plist a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}.plist a:hover{border-color:var(--accent);background:var(--soft)}.plist small,.encours small{display:block;color:var(--muted);font-size:13px;min-height:1em}.plist p{grid-column:1/-1}
+h2.sect{font-size:19px;margin:22px 0 10px}.card.liste{padding:0;overflow:hidden}.encours{display:grid;grid-template-columns:1.1fr 130px 1.7fr auto;gap:16px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.encours:last-child{border-bottom:0}.encours:hover{background:var(--soft)}
+.pas{display:flex;gap:4px}.pas i{flex:1;height:8px;border-radius:4px;background:var(--line)}.pas i.ok{background:var(--accent)}.pas i.on{background:#97D700}
+h1 .prv{font:400 16px Roboto,Arial,sans-serif;margin-left:6px}
+.etapes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 16px}.etapes button{justify-content:flex-start;gap:9px;padding:10px 12px;text-align:left;font-weight:500;line-height:1.25}.etapes i{font-style:normal;font-weight:700;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink)}.etapes .ok i{background:var(--accent);color:var(--accent-ink)}.etapes .on{border:2px solid var(--accent);font-weight:700}.etapes .on i{background:#97D700;color:#1F272C}
+.cons{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:16px}.cons p{margin:0;flex:1 1 300px}.cons.ok{background:var(--ok-bg)}.cons.att{background:var(--warn-bg)}
+.faire{list-style:none;counter-reset:f;margin:0;padding:0}.faire li{counter-increment:f;display:flex;gap:14px;padding:12px 0}.faire li::before{content:counter(f);flex:none;width:32px;height:32px;border-radius:50%;background:#97D700;color:#1F272C;font:700 16px/32px Montserrat,Arial,sans-serif;text-align:center}.faire p{margin:4px 0 10px;color:var(--ink2);max-width:680px}
+.aides{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.aides p{flex-basis:100%;margin:0}
+button.primary,.btn.primary{background:#97D700!important;border-color:#97D700!important;color:#1F272C!important;font-weight:700}button.primary:hover,.btn.primary:hover{background:#333F48!important;border-color:#333F48!important;color:#fff!important}
+@media(max-width:760px){.choix-com{grid-template-columns:1fr}.encours{grid-template-columns:1fr auto;gap:8px 12px}.encours .rst{grid-column:1/-1}.encours .btn{display:none}.etapes{grid-template-columns:repeat(5,1fr);gap:5px}.etapes button{padding:7px 4px;justify-content:center}.etapes button span{display:none}.etapes button.on{grid-column:auto}}
+#sdetail.reponse>.grid{display:flex;flex-direction:column;gap:14px}#sdetail.reponse>.grid>div:last-child{order:-1}#vbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}#vbtns button{padding:11px 12px;justify-content:center;font-weight:500}#slist{max-height:300px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}#slist .site{margin:0}
 </style>
 </head>
 <body>
@@ -252,13 +265,13 @@ const COLS = [
   ["probablement_public","B · prob. public","num"], ["prive_non_pertinent","Privé / non pert.","num"], ["a_verifier","Non confirmé","num"]
 ];
 async function viewTableau(){
-  $("#app").innerHTML = `<h1>Tableau de prospection</h1><p class="muted">Pièces d'eau publiques ou probablement publiques uniquement. Cliquez sur un score pour voir son calcul, sur une ligne pour ouvrir la commune.</p><div class="card"><p class="muted">Calcul en cours…</p></div>`;
+  $("#app").innerHTML = `<h1>Classement des communes analysées</h1><p class="muted">Pièces d'eau publiques ou probablement publiques uniquement. Cliquez sur un score pour voir son calcul, sur une ligne pour ouvrir la commune.</p><div class="card"><p class="muted">Calcul en cours…</p></div>`;
   try{ TAB.rows = await DB.rpc("oc_priorite_communes"); }catch(e){ $("#app .card").innerHTML = `<b>Erreur :</b> ${esc(errMsg(e))}`; return; }
   drawTableau();
 }
 function drawTableau(){
   const val = (r,k) => k === "interet_env" ? ({"Fort":3,"Moyen":2,"Faible":1}[r[k]]||0) : k === "evolution" ? (/défavorable/.test(r[k])?3:/persistante/.test(r[k])?2:/historique/.test(r[k])?1:0) : r[k];
-  let rows = TAB.rows.filter(r => !TAB.pilotes || r.pilote);
+  let rows = TAB.rows.filter(r => r.detectes && (!TAB.pilotes || r.pilote));
   rows.sort((a,b) => { if(TAB.sort === "score_global" && a.profil_prioritaire !== b.profil_prioritaire) return a.profil_prioritaire ? -1 : 1;
     const x = val(a,TAB.sort), y = val(b,TAB.sort); return (typeof x === "string" ? x.localeCompare(y,"fr") : (x??-1)-(y??-1)) * TAB.dir; });
   const max = Math.max(1, ...rows.map(r=>r.score_global||0));
@@ -331,7 +344,7 @@ async function viewCommune(ins, onglet){
 function showOnglet(t){ ({ sites: ongletSites, contacts: ongletContacts, engagements: ongletEngagements, courriels: ongletCourriels })[t](); }
 
 /* ---- 2a. Sites et carte ---- */
-function ongletSites(){
+function ongletSitesBase(){
   $("#ocontent").innerHTML = `<div class="grid g2"><div class="card" style="padding:10px"><div id="map"></div>
       <p class="muted small" style="margin:8px 4px 0">Fond : orthophotos SPW (WalOnMap). Changez d'année avec le sélecteur en haut à droite. Couleur des points : vert = lentilles probables, bleu = station / bassin technique, orange = autre, gris = à vérifier.</p></div>
     <div class="card"><div class="tabs" id="ftabs">${Object.entries(FILTRES).map(([k,[l,f]]) => `<button data-f="${k}" class="${k===FILTRE?"on":""}">${l} (${SITES.filter(f).length})</button>`).join("")}</div>
@@ -394,7 +407,7 @@ function selectSite(id){
     try{ await DB.rpc("oc_verifier_site", { p_obs_plan_eau_id: id, p_resultat: b.dataset.v, p_note: $("#vnote").value.trim() || null,
             p_gestionnaire_type: gt, p_gestionnaire_nom: gn, p_source: gs });
       toast("Enregistré : " + b.dataset.v, "ok");
-      SITES = await DB.rpc("oc_sites_commune", { p_ins: COM.commune_ins }); const keep = SEL; ongletSites(); selectSite(keep);
+      SITES = await DB.rpc("oc_sites_commune", { p_ins: COM.commune_ins }); siteSuivant();
     }catch(e){ toast(errMsg(e), "ko"); } });
 }
 
@@ -413,7 +426,7 @@ async function ongletContacts(){
     </tbody></table></div></div>`;
   $("#kadd").onclick = () => editContact(null);
   $("#csave").onclick = async () => { const v = $("#csite").value.trim() || null;
-    try{ await q(DB.from("oc_communes").update({ site_web: v }).eq("commune_ins", COM.commune_ins)); COM.site_web = v; toast("Site enregistré", "ok"); }catch(e){ toast(errMsg(e), "ko"); } };
+    try{ await q(DB.from("oc_communes").update({ site_web: v }).eq("commune_ins", COM.commune_ins)); COM.site_web = v; toast("Site enregistré", "ok"); ongletContactsGuide(); majEtapes(); }catch(e){ toast(errMsg(e), "ko"); } };
   document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => editContact(ks.find(k => k.id === b.dataset.k)));
 }
 /* ---- aides de rédaction ---- */
@@ -530,7 +543,7 @@ function editContact(k){
     if(row.competence_verifiee && !row.competence_courrier) return toast("Écrivez la compétence avant de cocher « compétence vérifiée ».", "ko");
     if(row.competence_courrier && !/^(de |du |des |d['’])/i.test(row.competence_courrier)) return toast("La compétence doit commencer par « de », « du », « des » ou « d' » (ex. « de l'Environnement »).", "ko");
     try{ if(n) await q(DB.from("oc_commune_contacts").insert(row)); else await q(DB.from("oc_commune_contacts").update(row).eq("id", k.id));
-      m.remove(); toast("Contact enregistré", "ok"); ongletContacts(); }catch(e){ toast(errMsg(e), "ko"); }
+      m.remove(); toast("Contact enregistré", "ok"); ongletContactsGuide(); majEtapes(); }catch(e){ toast(errMsg(e), "ko"); }
   };
 }
 
@@ -833,8 +846,8 @@ async function viewCourriel(id){
       <ul class="checks">${(ctl.controles||[]).map(x => `<li>${x.ok ? '<span class="pill ok">✓</span>' : `<span class="pill ${x.bloquant === false ? "warn" : "ko"}">${x.bloquant === false ? "! à noter" : "✗"}</span>`} ${esc(x.libelle)}</li>`).join("")}</ul>
       <p class="small" style="margin-top:10px">${ctl.pret ? '<span class="pill ok">Toutes les conditions sont remplies</span>' : '<span class="pill ko">« PRÊT À ENVOYER » impossible</span> tant qu\'une condition n\'est pas remplie.'}</p>
       ${k ? `<p class="small"><a href="#/commune/${esc(c.commune_ins)}/contacts">Compléter / vérifier le contact</a>${k.email_source_url ? ` · <a href="${esc(k.email_source_url)}" target="_blank" rel="noopener">page où l'adresse a été trouvée ↗</a>` : ""}</p>` : ""}
-      ${m.statut === "brouillon" && !/hésitez à cliquer/.test(m.corps || "") ? `<p class="small"><span class="pill warn">phrase « Vous hésitez à cliquer ? » absente</span> — ${ct && (ct.telephone || ct.email) ? "ce mail a été préparé avec une version antérieure de l'outil : annulez-le et préparez-en un nouveau." : `aucun téléphone ni e-mail de contact : complétez <a href="#/references">Références → Coordonnées affichées dans les rapports</a> (script oc_14 requis), puis préparez un nouveau mail.`}</p>` : ""}
-      ${ct && !ct.email ? `<p class="small"><span class="pill ko">adresse e-mail de contact Aquiklin absente du rapport</span> — à indiquer dans <a href="#/references">Références → Coordonnées affichées dans les rapports</a>, puis préparer un nouveau mail.</p>` : ""}
+      ${m.statut === "brouillon" && !/hésitez à cliquer/.test(m.corps || "") ? `<p class="small"><span class="pill warn">phrase « Vous hésitez à cliquer ? » absente</span> — ${ct && (ct.telephone || ct.email) ? "ce mail a été préparé avec une version antérieure de l'outil : annulez-le et préparez-en un nouveau." : `aucun téléphone ni e-mail de contact : complétez <a href="#/references">Réglages → Coordonnées affichées dans les rapports</a> (script oc_14 requis), puis préparez un nouveau mail.`}</p>` : ""}
+      ${ct && !ct.email ? `<p class="small"><span class="pill ko">adresse e-mail de contact Aquiklin absente du rapport</span> — à indiquer dans <a href="#/references">Réglages → Coordonnées affichées dans les rapports</a>, puis préparer un nouveau mail.</p>` : ""}
       ${m.donnees ? `<h2 style="margin-top:14px">Données injectées</h2><ul class="small"><li>${esc(m.donnees.formulation_nombre)} (${m.donnees.detectes} détectés)</li><li>Publics établis : ${m.donnees.publics_etablis}${m.donnees.publics_etablis >= 3 ? " (cités)" : " (non cités : moins de 3)"}</li><li>Points d'attention : ${m.donnees.points_attention}</li><li>Références : ${esc((m.donnees.references||[]).join(", ") || "aucune")}</li><li>Rapport version ${m.donnees.version_rapport}</li>${ct ? `<li>Contact du rapport : ${esc(ct.email || "e-mail absent")} · ${esc(ct.telephone || "téléphone absent")}</li>` : ""}</ul>` : ""}
       <p class="muted small">Aucun envoi automatique : le mail part de votre messagerie.</p></div></div>`;
   const noms = { fa:"À", fc:"Cc", fo:"Objet", fl:"Lien" };
@@ -846,7 +859,7 @@ async function viewCourriel(id){
   if($("#tlien")) $("#tlien").onclick = () => { window.open(m.lien_rapport, "_blank", "noopener"); upd({ lien_teste_le: new Date().toISOString() }, "Lien ouvert — vérifiez que le rapport s'affiche"); };
   $("#tcontact").onclick = () => {
     if(!ct) return toast("Ce mail est lié à un rapport sans bloc de contact : annulez-le et préparez un nouveau mail.", "ko");
-    if(!ct.email) return toast("Adresse e-mail de contact absente : complétez « Coordonnées affichées dans les rapports » (menu Références), puis préparez un nouveau mail.", "ko");
+    if(!ct.email) return toast("Adresse e-mail de contact absente : complétez « Coordonnées affichées dans les rapports » (menu Réglages), puis préparez un nouveau mail.", "ko");
     location.href = mailtoContact(ct, c.nom); upd({ contact_teste_le: new Date().toISOString() }, "Bouton de contact testé — fermez le brouillon sans l'envoyer"); };
   if(edit){
     $("#medit").onclick = () => { $("#zmsg").innerHTML = `<label>Objet</label><input id="eo" value="${esc(m.objet)}"><label>Message (le lien seul sur sa ligne devient le bouton vert)</label><textarea id="ec" style="min-height:460px">${esc(m.corps)}</textarea>
@@ -966,14 +979,14 @@ async function viewCampagne(id){
         <td class="small">${r.issue ? `<b>${esc(r.issue)}</b><div class="muted">${dateFr(r.issue_le)}${r.rdv_le ? " · RDV " + dateFr(r.rdv_le) : ""}</div>` : "—"}${r.note ? `<div class="muted">${esc(r.note)}</div>` : ""}</td>
         <td><button style="white-space:nowrap" data-iss="${esc(r.commune_ins)}">${r.issue ? "Modifier" : "Noter une réponse"}</button></td></tr>`).join("")}</tbody></table></div>`
       : `<p class="muted">Aucune commune dans ce filtre.</p>`}
-      <div class="row" style="margin-top:12px"><select id="cadd" style="width:auto"><option value="">Ajouter une commune à la campagne…</option>${dispo.map(c => `<option value="${c.commune_ins}">${esc(c.nom)}</option>`).join("")}</select>
-        <button id="caddb" ${dispo.length ? "" : "disabled"}>Ajouter</button></div>
+      <div class="row" style="margin-top:12px"><select id="cadd" style="width:auto"><option value="">Ajouter une commune à la campagne…</option>${optionsCommunes(dans)}</select>
+        <button id="caddb">Ajouter</button></div>
       <p class="muted small">L'étape est calculée automatiquement : vérifications → mail → envoi → consultation du rapport → relance (après 8 jours sans consultation) → issue. Seule l'issue (réponse, rendez-vous…) se note à la main.</p></div>`;
   $("#csel").onchange = () => { location.hash = "#/campagne/" + $("#csel").value; };
   $("#cnew").onclick = nouvelleCampagne;
   document.querySelectorAll("#ctabs button").forEach(b => b.onclick = () => { FILTRE_CAMP = b.dataset.f; viewCampagne(id); });
   $("#caddb").onclick = async () => { const ins = $("#cadd").value; if(!ins) return;
-    try{ await q(DB.from("oc_campaign_communes").insert({ campaign_id: id, commune_ins: ins, ordre: 100 + rows.length })); toast("Commune ajoutée", "ok"); viewCampagne(id); }catch(e){ toast(errMsg(e), "ko"); } };
+    try{ await assureCommune(ins); await q(DB.from("oc_campaign_communes").insert({ campaign_id: id, commune_ins: ins, ordre: 100 + rows.length })); toast("Commune ajoutée", "ok"); viewCampagne(id); }catch(e){ toast(errMsg(e), "ko"); } };
   document.querySelectorAll("[data-iss]").forEach(b => b.onclick = () => noterIssue(id, rows.find(r => r.commune_ins === b.dataset.iss)));
 }
 function noterIssue(campId, r){
@@ -1032,6 +1045,233 @@ function viewAide(){
       <li><b>« J'ai envoyé ce mail »</b> : la démarche est enregistrée et la commune passe en « contactée ».</li>
     </ol>
     <p class="muted small">Cet outil est indépendant de l'Observatoire actuel : il n'écrit que dans les tables oc_* et ne lit l'Observatoire qu'au travers de fonctions de lecture. Version ${esc(CFG.VERSION)}.</p></div>`;
+}
+
+/* =====================================================================
+   PARCOURS PAR ÉTAPES (31/12/2026) — toutes les communes de Wallonie
+   Les fonctions ci-dessous remplacent celles du même nom définies plus haut.
+   Aucun accès hors des tables et fonctions oc_*.
+   ===================================================================== */
+const PROVINCES = [["20002","Brabant wallon"],["50000","Hainaut"],["60000","Liège"],["80000","Luxembourg"],["90000","Namur"]];
+const COMMUNES = [["52074","Aiseau-Presles","50000"],["61003","Amay","60000"],["63001","Amblève","60000"],["92003","Andenne","90000"],["56001","Anderlues","50000"],["91005","Anhée","90000"],["62003","Ans","60000"],["61079","Anthisnes","60000"],["57003","Antoing","50000"],["81001","Arlon","80000"],["92006","Assesse","90000"],["51004","Ath","50000"],["81003","Attert","80000"],["81004","Aubange","80000"],["63003","Aubel","60000"],["62006","Awans","60000"],["62009","Aywaille","60000"],["63004","Baelen","60000"],["62011","Bassenge","60000"],["82039","Bastogne","80000"],["56005","Beaumont","50000"],["91013","Beauraing","90000"],["25005","Beauvechain","20002"],["51008","Beloeil","50000"],["64008","Berloz","60000"],["51009","Bernissart","50000"],["84009","Bertrix","80000"],["62015","Beyne-Heusay","60000"],["58002","Binche","50000"],["91015","Bièvre","90000"],["62119","Blegny","60000"],["84010","Bouillon","80000"],["53014","Boussu","50000"],["25014","Braine-l'Alleud","20002"],["25015","Braine-le-Château","20002"],["55004","Braine-le-Comte","50000"],["64015","Braives","60000"],["51012","Brugelette","50000"],["57093","Brunehaut","50000"],["63012","Bullange","60000"],["61010","Burdinne","60000"],["63087","Burg-Reuland","60000"],["63013","Butgenbach","60000"],["57018","Celles","50000"],["93010","Cerfontaine","90000"],["52010","Chapelle-lez-Herlaimont","50000"],["52011","Charleroi","50000"],["25117","Chastre","20002"],["62022","Chaudfontaine","60000"],["25018","Chaumont-Gistoux","20002"],["56016","Chimay","50000"],["85007","Chiny","80000"],["51014","Chièvres","50000"],["52012","Châtelet","50000"],["91030","Ciney","90000"],["61012","Clavier","60000"],["53082","Colfontaine","50000"],["62026","Comblain-au-Pont","60000"],["57097","Comines-Warneton","50000"],["52015","Courcelles","50000"],["25023","Court-Saint-Etienne","20002"],["93014","Couvin","90000"],["64021","Crisnée","60000"],["62027","Dalhem","60000"],["84016","Daverdisse","80000"],["91034","Dinant","90000"],["63020","Dison","60000"],["93018","Doische","90000"],["64023","Donceel","60000"],["53020","Dour","50000"],["83012","Durbuy","80000"],["55050","Ecaussinnes","50000"],["92035","Eghezée","90000"],["51017","Ellezelles","50000"],["51067","Enghien","50000"],["61080","Engis","60000"],["83013","Erezée","80000"],["56022","Erquelinnes","50000"],["62032","Esneux","60000"],["57027","Estaimpuis","50000"],["58003","Estinnes","50000"],["85009","Etalle","80000"],["63023","Eupen","60000"],["64076","Faimes","60000"],["52018","Farciennes","50000"],["82009","Fauvillers","80000"],["92138","Fernelmont","90000"],["61019","Ferrières","60000"],["64025","Fexhe-le-Haut-Clocher","60000"],["52021","Fleurus","50000"],["51019","Flobecq","50000"],["92045","Floreffe","90000"],["93022","Florennes","90000"],["85011","Florenville","80000"],["62120","Flémalle","60000"],["62038","Fléron","60000"],["52022","Fontaine-l'Evêque","50000"],["92048","Fosses-la-Ville","90000"],["53028","Frameries","50000"],["51065","Frasnes-lez-Anvaing","50000"],["56029","Froidchapelle","50000"],["91054","Gedinne","90000"],["64029","Geer","60000"],["92142","Gembloux","90000"],["25031","Genappe","20002"],["52025","Gerpinnes","50000"],["92054","Gesves","90000"],["82037","Gouvy","80000"],["25037","Grez-Doiceau","20002"],["62118","Grâce-Hollogne","60000"],["85046","Habay","80000"],["56086","Ham-sur-Heure-Nalinnes","50000"],["61024","Hamoir","60000"],["91059","Hamois","90000"],["64034","Hannut","60000"],["91142","Hastière","90000"],["91064","Havelange","90000"],["53039","Hensies","50000"],["84029","Herbeumont","80000"],["62051","Herstal","60000"],["63035","Herve","60000"],["53083","Honnelles","50000"],["83028","Hotton","80000"],["82014","Houffalize","80000"],["91072","Houyet","90000"],["61031","Huy","60000"],["25118","Hélécine","20002"],["61028","Héron","60000"],["25043","Incourt","20002"],["25044","Ittre","20002"],["63038","Jalhay","60000"],["92140","Jemeppe-sur-Sambre","90000"],["25048","Jodoigne","20002"],["62060","Juprelle","60000"],["53044","Jurbise","50000"],["92141","La Bruyère","90000"],["63040","La Calamine","60000"],["25050","La Hulpe","20002"],["58001","La Louvière","50000"],["83031","La Roche-en-Ardenne","80000"],["25119","Lasne","20002"],["55035","Le Roeulx","50000"],["53046","Lens","50000"],["52075","Les Bons Villers","50000"],["51069","Lessines","50000"],["57094","Leuze-en-Hainaut","50000"],["84035","Libin","80000"],["84077","Libramont-Chevigny","80000"],["63045","Lierneux","60000"],["63046","Limbourg","60000"],["64047","Lincent","60000"],["62063","Liège","60000"],["56044","Lobbes","50000"],["63048","Lontzen","60000"],["84033","Léglise","80000"],["63049","Malmedy","60000"],["55086","Manage","50000"],["83055","Manhay","80000"],["83034","Marche-en-Famenne","80000"],["61039","Marchin","60000"],["81013","Martelange","80000"],["85024","Meix-devant-Virton","80000"],["56049","Merbes-le-Château","50000"],["81015","Messancy","80000"],["92087","Mettet","90000"],["61041","Modave","60000"],["56051","Momignies","50000"],["53053","Mons","50000"],["25068","Mont-Saint-Guibert","20002"],["57095","Mont-de-l'Enclus","50000"],["52048","Montigny-le-Tilleul","50000"],["58004","Morlanwelz","50000"],["57096","Mouscron","50000"],["85026","Musson","80000"],["92094","Namur","90000"],["61043","Nandrin","60000"],["83040","Nassogne","80000"],["84043","Neufchâteau","80000"],["62121","Neupré","60000"],["25072","Nivelles","20002"],["92097","Ohey","90000"],["63057","Olne","60000"],["91103","Onhaye","90000"],["64056","Oreye","60000"],["25120","Orp-Jauche","20002"],["25121","Ottignies-Louvain-la-Neuve","20002"],["61048","Ouffet","60000"],["62079","Oupeye","60000"],["84050","Paliseul","80000"],["57062","Pecq","50000"],["63058","Pepinster","60000"],["25084","Perwez","20002"],["93056","Philippeville","90000"],["63088","Plombières","60000"],["52055","Pont-à-Celles","50000"],["92101","Profondeville","90000"],["57064","Péruwelz","50000"],["53065","Quaregnon","50000"],["53068","Quiévrain","50000"],["53084","Quévy","50000"],["63061","Raeren","60000"],["25122","Ramillies","20002"],["25123","Rebecq","20002"],["64063","Remicourt","60000"],["83044","Rendeux","80000"],["25091","Rixensart","20002"],["91114","Rochefort","90000"],["85047","Rouvroy","80000"],["57072","Rumes","50000"],["64065","Saint-Georges-sur-Meuse","60000"],["53070","Saint-Ghislain","50000"],["84059","Saint-Hubert","80000"],["85034","Saint-Léger","80000"],["62093","Saint-Nicolas","60000"],["63067","Saint-Vith","60000"],["82038","Sainte-Ode","80000"],["92137","Sambreville","90000"],["55085","Seneffe","50000"],["62096","Seraing","60000"],["51068","Silly","50000"],["56088","Sivry-Rance","50000"],["55040","Soignies","50000"],["92114","Sombreffe","90000"],["91120","Somme-Leuze","90000"],["62099","Soumagne","60000"],["63072","Spa","60000"],["62100","Sprimont","60000"],["63073","Stavelot","60000"],["63075","Stoumont","60000"],["84068","Tellin","80000"],["83049","Tenneville","80000"],["63076","Theux","60000"],["63089","Thimister-Clermont","60000"],["56078","Thuin","50000"],["61081","Tinlot","60000"],["85039","Tintigny","80000"],["57081","Tournai","50000"],["63086","Trois-Ponts","60000"],["62122","Trooz","60000"],["25105","Tubize","20002"],["82036","Vaux-sur-Sûre","80000"],["61063","Verlaine","60000"],["63079","Verviers","60000"],["82032","Vielsalm","80000"],["25107","Villers-la-Ville","20002"],["61068","Villers-le-Bouillet","60000"],["93090","Viroinval","90000"],["85045","Virton","80000"],["62108","Visé","60000"],["91143","Vresse-sur-Semois","90000"],["63080","Waimes","60000"],["93088","Walcourt","90000"],["25124","Walhain","20002"],["61072","Wanze","60000"],["64074","Waremme","60000"],["64075","Wasseiges","60000"],["25110","Waterloo","20002"],["25112","Wavre","20002"],["63084","Welkenraedt","60000"],["84075","Wellin","80000"],["91141","Yvoir","90000"]];      // [INS, nom, clé de province] : SPW, limites administratives
+const STATIONS = [["node/427520503","Igretec",null,50.36639,4.35768],["node/727729818",null,null,49.70189,5.63129],["node/1073212085",null,null,50.45194,4.35685],["node/1482177513",null,null,50.65426,3.86031],["node/2511592803","Station d'épuration de Bertrix-Blézy",null,49.85981,5.27632],["node/2592865532","Station d'épuration",null,50.52617,3.85938],["node/2805004250",null,null,50.672,4.03853],["node/3142370151","Station d\"Epuration","AIDE SC",50.41158,5.99564],["node/3760737241","Station d'épuration de Bousval",null,50.63356,4.53805],["node/4897502504","Station d’épuration de Lessines",null,50.72342,3.83741],["node/5860647980",null,null,49.71307,5.81708],["node/8069738976",null,"INASSEP",50.0749,4.60658],["node/8904571033","Station de lagunage d'Oneux","AIDE",50.54647,5.82779],["node/10267769436",null,null,50.46837,3.64658],["node/11049685059",null,null,50.08107,5.47561],["node/12801991061",null,null,50.40476,5.60252],["node/13690438438","Station d'épuration d'Heenyères",null,50.65256,4.18182],["node/13690713493","Station d'épuration de Soignies à Biamont",null,50.59487,4.065],["node/13691319282","Station d'épuration de Casteau",null,50.50971,4.0094],["node/13977191245","Station d'épuration de Chapelle",null,50.47124,4.29686],["way/27554292","Station d'épuration de Tubize","Intercommunale du Brabant wallon",50.69459,4.2095],["way/27959264",null,null,50.70939,4.4149],["way/31136867","Station d'épuration des eaux",null,50.51455,4.26463],["way/31858009","Station d'épuration d'Oupeye",null,50.72136,5.66993],["way/39127334","Stations d'Epuration biologique",null,49.79947,5.00422],["way/40492440",null,null,50.69475,4.01483],["way/40558019","Station d'épuration",null,50.53694,4.68693],["way/53549050","Station d'épuration des eaux de Wihogne","AIDE",50.72699,5.49154],["way/77626279",null,null,49.6454,5.35583],["way/87835430","IC Ipalle",null,50.63157,3.36463],["way/88567351",null,null,50.46932,6.18969],["way/88803608",null,null,50.69754,3.2802],["way/88803931",null,null,50.67837,3.32239],["way/88950503","IPALLE",null,50.59466,3.41066],["way/89959890",null,null,50.3815,4.87405],["way/89959966",null,null,50.38253,4.87033],["way/89959967",null,null,50.38123,4.87154],["way/89959970",null,null,50.38174,4.8696],["way/90406726","Station d'épuration de Neufchâteau","Idelux Eau",49.82481,5.39645],["way/94619349","Station d'épuration de Mariembourg","INASEP",50.09083,4.53866],["way/94809461",null,"INASSEP",50.0722,4.61563],["way/95099832",null,null,50.06639,4.34877],["way/95206048","Station d'épuration de Natoye",null,50.33501,5.07006],["way/95222702","Station d'épuration de Ciney","INASEP",50.30931,5.08638],["way/97343299","Station d'épuration de Rochefort","INASEP",50.15159,5.19944],["way/98516960","Station d'épuration Grez-Doiceau",null,50.76038,4.64862],["way/99083074","Station d'épuration de Wasmuel","IDEA",50.45078,3.84015],["way/99769348","Station d'epuration","A.I.D.E.",50.74519,5.96114],["way/104107934","Station d'épuration de Bierwart",null,50.56594,5.03522],["way/105897705",null,null,50.24279,4.55826],["way/107235039",null,null,50.23824,4.21813],["way/110517541","WWTP",null,50.00797,5.73169],["way/112511989",null,null,50.27854,4.80121],["way/114173100","Station d'épuration d'Avernas",null,50.69371,5.06756],["way/114467966","Station d'épuration de Bambois",null,50.37298,4.68334],["way/117065653",null,null,50.38353,4.583],["way/117201541","Station d'épuration de Mettet",null,50.33123,4.63946],["way/117483968",null,"Igretec",50.42268,4.56757],["way/119028494",null,null,50.34906,4.80029],["way/119621177",null,null,50.44339,4.76042],["way/128353683","Station d'épuration de Sovet","INASEP",50.29497,5.04891],["way/129651816",null,null,49.79015,5.05543],["way/132154368","station de Aye",null,50.22061,5.26695],["way/137805499","Station d'épuration \"Vallée du Hain\"","Intercommunale du Brabant Wallon – ibW",50.6754,4.24309],["way/138647386",null,null,50.56452,5.76364],["way/140381726","Station d'épuration de la Vallée de la Dyle",null,50.72905,4.63719],["way/140841456",null,null,50.16989,4.82783],["way/141032535",null,null,50.16643,4.8819],["way/141253507","Station d'épuration de Monstreux",null,50.59922,4.29452],["way/142030688",null,null,50.49055,4.80623],["way/142612988","Station d'épuration",null,50.43071,3.98333],["way/145333306","Station d'épuration",null,50.47175,4.00639],["way/145681680",null,null,49.94817,5.02961],["way/150766994",null,null,50.37013,5.25798],["way/151612843",null,null,50.59484,4.06527],["way/152249473",null,null,50.48592,4.80869],["way/152360190","Station d'épuration",null,50.38751,5.25531],["way/154583760",null,null,50.53538,5.55679],["way/154751458","Station d'épuration de Waterloo","Intercommunale du Brabant wallon",50.71089,4.41778],["way/157842802",null,null,50.57189,5.82921],["way/158196020","Station d'épuration de Membach","Association intercommunale pour le démergement et l'épuration des communes de la province de Liège",50.61292,5.99354],["way/159230415",null,null,50.58854,5.59054],["way/159853295","station d'épuration de Roux",null,50.4353,4.39358],["way/162008403","SPGE Inosep",null,50.46775,4.89592],["way/166747191",null,null,50.18255,5.5633],["way/197882427","Station Epuration",null,50.71879,4.99478],["way/199039138","Station d'épuration",null,50.7368,3.75558],["way/199113206",null,null,49.86444,4.93356],["way/201328112","Abwasserwerk Lontzen","AIDE asbl",50.68588,5.99963],["way/203309294","Station d'épuration de Liège - Sclessin","SPGE - Société publique de gestion de l'eau",50.61594,5.54424],["way/205116380","Station d'épuration Braine-Le-Comte",null,50.61543,4.11508],["way/206096064","Station d'épuration",null,49.91024,5.57444],["way/206826813",null,null,50.4905,5.85379],["way/207888625","Station d'épuration de l'Yerne",null,50.70265,5.34239],["way/208252917","Station d'épuration de Soumagne","A.I.D.E.",50.60481,5.72729],["way/208261313","Station d'épuration de La Brouck",null,50.58111,5.6574],["way/208264336","Station d'épuration de Retinne-Julienne",null,50.63579,5.69497],["way/208354315","Station d'épuration de Liège - Grosses-Battes","A.I.D.E.",50.61333,5.60778],["way/209216804","Station d'épuration de la Mule","SGPE AIDE",50.70664,5.23328],["way/211917541","Station d'épuration de Sart-Bernard","INASEP",50.40994,4.95916],["way/216272588","IGRETEC - Station d'épuration","Igretec",50.40262,4.4577],["way/218367295","Station d'épuration de Frameries",null,50.41338,3.92363],["way/218392306","Station d'épuration",null,50.49051,4.3876],["way/220425139",null,null,50.22505,4.45017],["way/220427287","Station d'épuration",null,50.17406,4.40623],["way/222997156","Station d'épuration de Genappe","IECBW",50.60801,4.46812],["way/227720260",null,null,50.25654,5.74545],["way/227907927",null,null,50.40257,5.12658],["way/233046991",null,"INASEP",50.545,4.77323],["way/235204023","Station d'épuration",null,50.50312,3.70085],["way/235299511",null,null,50.47132,4.29696],["way/235516543","Station d'épuration 1815",null,50.57148,4.46691],["way/235523628",null,null,50.65457,4.60625],["way/235526444",null,null,50.58524,4.41684],["way/235526575","Station d’épuration de Céroux",null,50.65523,4.50786],["way/235528824",null,null,50.65855,4.44061],["way/235529332",null,null,50.62325,4.55213],["way/236074279",null,null,50.42393,4.26875],["way/238580173",null,null,50.45041,5.15986],["way/238586881","Station d'épuration de Hélécine",null,50.7643,4.99782],["way/238790905","Station d’épuration de Chastre",null,50.63047,4.6325],["way/239183910","Station d'épuration",null,50.64155,3.78093],["way/248749279",null,null,50.50268,4.93327],["way/253162999",null,null,50.08104,5.4757],["way/253227759","Station d'épuration de Jumet","Igretec",50.45233,4.40629],["way/255470448","Station d'épuration d'Engis","AIDE",50.56847,5.3833],["way/256476119","Station d'Epuration de Champlon",null,50.10565,5.49543],["way/259759549",null,null,50.56452,5.76364],["way/263260853","Station d'épuration de Wansin",null,50.6848,5.00249],["way/266188042","Station d'épuration d’Ham-sur-Heure",null,50.3403,4.40008],["way/267035754",null,null,49.97856,4.33534],["way/275038685","Station d'épuration de Marchienne-au-Pont","Igretec",50.40399,4.38727],["way/278894951",null,null,50.18231,5.94548],["way/284191870","Station d'épuration Steinfort",null,49.66448,5.90999],["way/284683576","Station d'épuration d'Amay",null,50.53664,5.31648],["way/290170806",null,null,50.44802,4.70496],["way/300171568",null,null,50.4939,4.71735],["way/309032607","Station d'épuration de Lantin","AIDE",50.69321,5.53742],["way/312022223","Station d'épuration",null,50.66443,5.63605],["way/314549512",null,"AIDE",50.67587,5.64217],["way/316102148",null,null,50.74282,4.45403],["way/320020407",null,"IGRETEC",50.48834,4.54904],["way/320419229",null,null,50.59092,3.46443],["way/324722925","Station Epuration",null,50.38717,5.93063],["way/328645635",null,null,50.29435,5.90471],["way/339957302","Nouvelle Station d'épuration des Nozilles",null,50.60265,4.90955],["way/351447754",null,null,49.71087,5.29772],["way/351447757",null,null,49.71102,5.29772],["way/359202509","Station d'épuration",null,50.50635,4.65636],["way/366173856",null,null,50.6694,5.1802],["way/366779576","Station d'épuration de Godinne","INASEP",50.34323,4.85988],["way/372366484","Station d'épuration",null,50.44755,4.12056],["way/372366950","Station d'épuration de Trivières",null,50.44518,4.13265],["way/373410728","Station d'épuration de Marchin","INASEP",50.48621,5.25846],["way/374978025","STEP Durbuy",null,50.35699,5.45663],["way/377351858",null,null,50.42517,5.63065],["way/378520333",null,null,49.55752,5.84121],["way/381748193",null,null,50.70455,5.26126],["way/381828149",null,null,50.67331,4.86273],["way/384328704","Station d'épuration de Braibant","INASEP",50.31581,5.06361],["way/384330525","Station d'épuration de Bioul (Le Mossiat)","INASEP",50.33734,4.82955],["way/384330860","Station d'épuration de Sorinnes (Zoning)","INASEP",50.25721,4.96888],["way/384330861","Station d'épuration de Sorinnes (Zoning)","INASEP",50.25636,4.96873],["way/384331547","Station d'épuration de Boisseilles","INASEP",50.2378,4.99148],["way/384331714","Station d'épuration d'Achêne (Parc industriel)","INASEP",50.25994,5.0635],["way/384332071","Station d'épuration de Mont-Gauthier","INASEP",50.20483,5.11266],["way/384332820","Station d'épuration de Han-sur-Lesse","INASEP",50.13047,5.17012],["way/384338422","Station d'épuration de Celles (Gendron)","INASEP",50.20642,4.99097],["way/384338423","Station d'épuration de Houyet","INASEP",50.19393,4.99764],["way/384338424","Station d'épuration de Villers-sur-Lesse","INASEP",50.16191,5.1161],["way/384339074","Station d'épuration de Hulsonniaux","INASEP",50.20203,4.94943],["way/384339615","Station d'épuration de Lisogne","INASEP",50.27888,4.96798],["way/384340215","Station d'épuration de Gesves","INASEP",50.39692,5.04619],["way/384340951","Station d'épuration du Pont de Wépion","INASEP",50.39499,4.87992],["way/384341730","Station d'épuration de Namur-Brumagne","INASEP",50.47972,4.95856],["way/384341731","Station d'épuration de Wépion (Bois du Curé)","INASEP",50.42082,4.84906],["way/384342315","Station d'épuration de Gelbressée","INASEP",50.50181,4.95477],["way/384344031","Station d'épuration de Vezin Ville-en-Waret","INASEP",50.5031,4.98521],["way/384344852","Station d'épuration de Franc-Waret","INASEP",50.52056,4.97115],["way/384345288","Station d'épuration de Hingeon","INASEP",50.51904,4.99423],["way/384345394","Station d'épuration de Noville-les-Bois (Parc industriel)","INASEP",50.53879,4.98284],["way/386940412",null,null,50.30764,5.11053],["way/390648217",null,null,50.3973,5.87706],["way/390831990",null,null,50.71581,3.3325],["way/392172147",null,null,50.70452,5.26057],["way/395529364",null,null,50.47127,4.47933],["way/396356313",null,null,50.63044,4.82958],["way/397706969",null,null,50.4726,4.92415],["way/400141551",null,null,50.34358,5.42544],["way/402116555","Station d'épuration de Dinant","INASEP",50.28097,4.89609],["way/406304093",null,null,50.51721,5.65571],["way/413071011","Unité de valorisation énergétique de Virginal (Incinérateur de Virginal)","INBW",50.65492,4.2161],["way/414110841","Station d'épuration de Vance",null,49.66802,5.66581],["way/414121327","Station d'épuration d'Etalle",null,49.67277,5.58074],["way/416465748",null,null,50.47474,5.66113],["way/430755722","Station d'épuration du Thier de Huy","INASEP",50.50092,5.22824],["way/436073420","Station d'épuration Libramont",null,49.92273,5.36432],["way/438396005","SWDE",null,50.35221,4.06491],["way/447364380",null,null,50.44793,3.67973],["way/447885565","Station d'épuration",null,50.58459,4.52996],["way/449513222",null,null,50.09158,5.17977],["way/458511059",null,null,50.00972,5.71271],["way/460144719",null,null,50.78267,4.70107],["way/467643783","Station d'épuration de Sart-Dames-Avelines",null,50.56692,4.49925],["way/476244232","Station d'épuration de Villeroux","IBW/SPGE",50.61066,4.61084],["way/476683477","Station d'Epuration",null,50.4323,5.53752],["way/478227689",null,null,50.38335,5.61308],["way/479134182",null,null,50.54872,3.43315],["way/480728027","Station d'épuration d’Arlon",null,49.69254,5.76271],["way/482219428","Station d'épuration de Wanfercée-Baulet","Igretec",50.47975,4.59687],["way/482219429","Station d'épuration de Fleurjoux","Igretec",50.47254,4.55881],["way/485397550",null,null,49.55037,5.63651],["way/485860992","Station d'épuration de Frassem",null,49.70284,5.83829],["way/485860993",null,null,49.70277,5.83827],["way/494454129",null,null,50.38368,5.53019],["way/498436602","Station d’épuration de Oisquercq","Intercommunale du Brabant wallon",50.67506,4.21867],["way/500425826","Station d'épuration d'Anlier",null,49.7692,5.61191],["way/509916600","Chawresse","AIDE",50.55952,5.60545],["way/513582385","Loverval-Haies","IGRETEC",50.35732,4.46273],["way/513719460",null,null,50.68263,5.47319],["way/518414752",null,null,50.09045,5.23571],["way/530112083","Station d'épuration d'Habay-la-Neuve","Idelux",49.73153,5.63487],["way/546697658","Station d'épuration","Igretec",50.23033,4.38794],["way/561727004",null,"IPALLE",50.51325,3.66611],["way/570693890","Station d'épuration Mouscron",null,50.74635,3.25677],["way/581373193",null,null,50.46588,5.72561],["way/598606936","Station d'épuration d'Ittre","Intercommunale du Brabant Wallon (in BW)",50.644,4.22901],["way/608058940","Station d'épuration des eaux",null,50.56902,4.25562],["way/609656277","Stations d'épuration Momalle",null,50.6946,5.36898],["way/610620934",null,"AIVE",49.69631,5.63914],["way/610819741","Station d'épuration de Vencimont","Inasep",50.03135,4.91698],["way/617515310",null,null,50.09764,5.01365],["way/620181683",null,"SWDE",50.12412,4.99686],["way/621605215","Station d'épuration de Hachy",null,49.69979,5.67451],["way/624263398",null,null,50.63532,5.80139],["way/630899472",null,null,50.69412,4.30285],["way/636303595","Station d'épuration de Bricgniot",null,50.48826,4.82927],["way/636864353",null,null,50.70301,3.27095],["way/640922806",null,null,50.41493,4.93186],["way/647472915",null,null,50.4508,6.11969],["way/653241871","Station d'épuration de Beauvechain",null,50.77146,4.78798],["way/653527294","Station d'épuration de Waltzing",null,49.68184,5.84919],["way/661662387",null,null,49.90212,5.08132],["way/669226346",null,null,50.73557,5.39025],["way/676641617",null,"Intercommunale Namuroise de Services Publics",50.44808,4.79176],["way/678696905",null,null,50.45071,6.11958],["way/681604262",null,null,50.60305,3.84537],["way/681604272",null,null,50.6031,3.8453],["way/685293232",null,null,50.38222,5.87766],["way/686309182",null,null,49.98984,4.88842],["way/687164345",null,null,49.60968,5.85716],["way/696136535",null,null,50.69338,2.90669],["way/701700932",null,null,50.6313,4.20629],["way/702296046",null,null,49.68798,5.51887],["way/703450527","Station d'épuration Le Roeulx",null,50.49043,4.1074],["way/706693238",null,null,49.55692,5.67685],["way/706792741",null,null,49.70399,5.37322],["way/713334546",null,null,50.3314,4.24822],["way/715693815",null,null,50.63562,3.39715],["way/724785510",null,"AIVE",49.90368,5.68556],["way/739045962",null,null,50.45073,6.11967],["way/743712708","Station d'épuration d'Houffalize","AIVE",50.13024,5.77086],["way/751414466",null,null,50.30937,4.65596],["way/757869756","Station d'épuration de Haut-Fays Sclassin",null,49.99783,5.02861],["way/767480903","Station d'épuration d'Attert",null,49.74645,5.78084],["way/768555098",null,null,50.57345,3.34079],["way/778294694",null,null,50.76346,4.88978],["way/781449119","Station de refoulement vers la station d'épuration","Inasep",50.18681,5.0098],["way/783153189","Station d'épuration de Bellefontaine","AIVE",49.66312,5.48211],["way/823570610",null,null,49.98656,4.93338],["way/828925848",null,null,50.65241,4.18181],["way/852710767",null,null,50.31594,4.43492],["way/865757190",null,"INASSEP",50.0749,4.60659],["way/878710133","Station d'épuration Badour","Intercommunal IDEA",50.47494,3.83341],["way/879634984",null,null,50.65546,3.92034],["way/880893863",null,null,50.6509,5.95966],["way/890849391",null,null,49.91191,5.13075],["way/890881388","Station d'épuration Bertrix Courbeure",null,49.84949,5.27432],["way/890881389","Station d'épuration d'Orgeo",null,49.82987,5.31372],["way/891230459",null,null,49.61481,5.41273],["way/892259847","Station d'épuration de Devant-Les-Bois",null,50.35082,4.64214],["way/897609164","Centrale d'épuration de Warnant",null,50.31771,4.8498],["way/908378998",null,null,50.57196,5.62708],["way/913601931",null,null,50.60103,3.45402],["way/914603554",null,null,50.64249,3.30231],["way/915462193",null,null,50.55158,4.22254],["way/921838969",null,null,50.59436,5.54287],["way/932408044","Station d'épuration de Saint-Gérard",null,50.35266,4.68899],["way/932875754",null,null,50.67944,6.04834],["way/935709842","Station de pompage Saint-Macaire",null,50.47168,4.01921],["way/938570106",null,null,50.2138,4.36014],["way/952695800","Traitement des eaux usées",null,50.09264,5.33172],["way/963018015",null,null,50.6038,5.89342],["way/965847054",null,null,50.68848,4.80363],["way/968046819",null,null,49.84335,5.00483],["way/971428633",null,null,50.56648,3.49423],["way/979799564",null,null,50.6164,3.42415],["way/979824529",null,null,50.6041,3.64019],["way/995871938",null,null,50.71672,5.72508],["way/997591656","Station d'épuration de Paifve",null,50.73457,5.53617],["way/1004999571",null,null,49.88991,5.3912],["way/1017950052",null,null,49.55806,5.81274],["way/1018741059",null,null,50.55245,5.45848],["way/1019228667","Station d'épuration de Beloeil",null,50.55487,3.73728],["way/1033957700",null,null,50.31278,4.14959],["way/1063937285",null,null,50.52807,5.4637],["way/1064430754",null,null,50.20578,4.81876],["way/1071597063",null,null,49.67247,5.4659],["way/1082048109",null,null,49.92738,5.35006],["way/1084727839",null,null,50.11053,5.20512],["way/1084727841",null,null,50.11605,5.24198],["way/1089471676",null,null,50.30644,5.54237],["way/1089471677",null,null,50.30652,5.54243],["way/1089471678",null,null,50.30661,5.54249],["way/1089471679",null,null,50.30669,5.54255],["way/1089471680",null,null,50.30664,5.54271],["way/1089471681",null,null,50.30656,5.54265],["way/1089471682",null,null,50.30648,5.54258],["way/1089471683",null,null,50.30639,5.54253],["way/1089471684",null,null,50.30634,5.54268],["way/1089471685",null,null,50.30642,5.54274],["way/1089471686",null,null,50.30651,5.54281],["way/1089471687",null,null,50.30659,5.54286],["way/1092015576",null,"AIVE",50.02058,5.33774],["way/1093620586",null,null,50.6601,3.86144],["way/1096800301","Station d'épuration de Wonck",null,50.77136,5.63749],["way/1102869850","Station d'épuration de Celles","Inasep",50.22898,5.00105],["way/1102870722","Station d'épuration de Hour et Wanlin","Inasep",50.1658,5.05489],["way/1102872215","Station d'épuration de Herhet","Inasep",50.19583,4.99007],["way/1111088595",null,null,50.51358,5.11307],["way/1122670733",null,null,50.46863,3.64663],["way/1146696743",null,null,50.42858,5.45613],["way/1157910526",null,"Inasep",50.43944,5.10793],["way/1158047755",null,null,50.59357,5.46393],["way/1180945822",null,null,50.47402,4.48207],["way/1204918656",null,null,50.58654,3.7809],["way/1212504236",null,null,50.52387,3.63676],["way/1215386128","Station d’épuration de Chêne","IDELUX",49.8644,5.56883],["way/1222480138",null,null,50.49216,3.65364],["way/1222480139",null,null,50.49194,3.65346],["way/1222480140",null,null,50.49209,3.65403],["way/1222480141",null,null,50.49205,3.65341],["way/1222917750","Station d'épuration d'Aubechies",null,50.57586,3.67916],["way/1225908393","Station d'épuration de Cul-des-Sarts","INASEP",49.94402,4.44574],["way/1227403288","Station d'Épuration","AIVE",49.63539,5.78531],["way/1228642696",null,null,50.34063,4.40009],["way/1230097561",null,null,49.82992,5.31383],["way/1236700669",null,null,50.66325,4.02898],["way/1239468028",null,null,50.30622,4.32121],["way/1244136415",null,null,49.66057,5.90424],["way/1270810669",null,null,50.07549,5.30147],["way/1280916007","Station Epuration","Ipalle",50.49211,3.65371],["way/1319551157",null,null,50.68116,5.40058],["way/1327234051",null,null,50.46302,4.67518],["way/1328612694",null,null,50.44652,4.68196],["way/1329630205",null,null,50.02086,4.64491],["way/1332944441",null,null,50.40476,5.60251],["way/1343220444","Station d'épuration de Mont-Sainte-Geneviève","IGRETEC",50.37429,4.2323],["way/1347387826",null,null,50.40201,4.4549],["way/1347928076",null,null,50.40027,4.50633],["way/1355986292",null,null,49.76551,5.79218],["way/1361855795",null,null,49.96748,5.3814],["way/1366973823",null,null,50.70861,3.35724],["way/1410165420","Station d'épuration de THORICOURT","IPALLE",50.61261,3.9472],["way/1410165421",null,null,50.61258,3.947],["way/1429272844","Station d'épuration de Visé",null,50.74576,5.69062],["way/1452253398","Station d'épuration d'Autelhaut","IDELUX",49.65017,5.84583],["way/1454744425",null,null,50.03835,4.37481],["way/1472476511",null,null,50.49894,5.12273],["way/1495795614",null,null,50.46762,4.7062],["way/1516643339",null,null,50.49993,5.62216],["way/1524363450",null,null,50.09686,5.11993],["way/1528458419",null,null,50.53453,5.70934],["way/1533941400",null,null,50.69883,5.7042],["way/1535194384",null,null,50.18998,4.43144],["way/1547005267",null,null,49.70031,5.72249],["way/1547520795",null,null,50.18198,4.46756],["way/1556762674",null,"Baxter",50.69577,3.83029],["way/1556762675",null,"Baxter",50.69559,3.82993],["way/1556762676",null,"Baxter",50.69552,3.83006],["way/1556762677",null,"Baxter",50.69537,3.8297],["way/1556762678",null,"Baxter",50.69535,3.82967],["way/1556762679",null,"Baxter",50.69532,3.82975],["way/1556762680",null,"Baxter",50.69529,3.82981],["way/1561328742",null,null,50.19816,5.23489],["way/1567160009",null,null,50.28924,4.5786],["way/1576826216","Station d'épuration de Villers-sur-Semois","IDELUX environnement",49.69685,5.5575],["way/1578231417",null,null,50.28974,5.88973],["way/1578231423",null,null,50.29025,5.88326],["way/1580179276",null,null,50.12469,4.98652],["way/1582386264",null,null,50.24501,4.41079],["way/1584852260",null,null,50.69816,5.94366],["way/1584852264",null,null,50.69095,5.97267],["way/1585988322",null,null,50.43675,3.73423],["way/1593846900",null,null,50.47591,3.803],["way/1593874418",null,null,50.46542,3.70007],["way/1594364688",null,null,50.06928,5.14229],["way/1594364690",null,null,50.0694,5.14215],["relation/4295501",null,null,50.71116,5.83848],["relation/5995590","STEP Detry",null,50.70797,5.86848],["relation/12214186",null,null,50.31771,4.8498],["relation/16481043",null,"spge",50.2303,5.13111]];      // [identifiant, nom, exploitant, lat, lon] : OpenStreetMap, ODbL
+const nomProv = k => (PROVINCES.find(p => p[0] === k) || [,""])[1];
+const COMMUNE = ins => COMMUNES.find(c => c[0] === ins);
+TAB.pilotes = false;
+const ETAPES = [["analyse","Analyser les étangs"],["sites","Vérifier les sites"],["contacts","Choisir l'élu"],["courriels","Préparer le mail"],["suivi","Envoyer et suivre"]];
+const sansAccent = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-']/g," ");
+const pl = (n, un, plus) => `${fmt(n)} ${n > 1 ? plus : un}`;
+const domaineDe = u => { try{ const h = new URL(/^https?:/.test(u) ? u : "https://" + u).hostname.replace(/^www\./,"").split("."); return h.length > 1 ? h[h.length-2] : null; }catch(e){ return null; } };
+const contactPret = (k, site) => !!(k.actif && !k.opposition_contact && k.fonction === "Échevin" && k.verifie && k.genre && k.genre_verifie && k.competence_courrier && k.competence_verifiee
+  && k.email && k.email_verifie && k.email_source_url && site && domaineDe(k.email_source_url) === domaineDe(site));
+let PARC = { contacts: [], mails: [] };
+
+// première étape qui n'est pas terminée
+function etapeDe(p, contacts, mails, site, sites){
+  const init = mails.filter(m => m.statut !== "annulé" && m.type_message !== "relance");
+  if(init.some(m => ["validé","envoyé"].includes(m.statut))) return 5;
+  const n = (p && p.detectes) || 0;
+  if(!n || p.a_verifier === n) return 1;
+  if(sites && sites.filter(s => s.situation).length < sites.length * .8) return 1;
+  if(p.sites_a_verifier_visuellement > 0) return 2;
+  if(!contacts.some(k => contactPret(k, site))) return 3;
+  return 4;
+}
+
+/* ---------------- menu ---------------- */
+function route(){
+  const h = location.hash.replace(/^#\/?/, "").split("/");
+  const navs = [["", "Prospecter"], ["campagne", "Campagnes"], ["courriels", "Mails"], ["classement", "Classement"], ["references", "Réglages"], ["aide", "Aide"]];
+  const actif = h[0] === "commune" ? "" : h[0] === "courriel" ? "courriels" : (h[0] || "");
+  $("#nav").innerHTML = navs.map(([k,l]) => `<a href="#/${k}" class="${actif===k ? "on" : ""}">${l}</a>`).join("");
+  try{
+    if(h[0] === "commune" && h[1]) return viewCommune(h[1], h[2]);
+    if(h[0] === "courriel" && h[1]) return viewCourriel(h[1]);
+    if(h[0] === "courriels") return viewCourriels();
+    if(h[0] === "references") return viewReferences();
+    if(h[0] === "campagne") return viewCampagne(h[1]);
+    if(h[0] === "classement") return viewTableau();
+    if(h[0] === "aide") return viewAide();
+    return viewAccueil();
+  }catch(e){ $("#app").innerHTML = `<div class="card"><b>Erreur :</b> ${esc(errMsg(e))}</div>`; }
+}
+
+/* ---------------- accueil : choisir une commune ---------------- */
+let CHOIX = { prov: "", txt: "" };
+async function viewAccueil(){
+  $("#app").innerHTML = `<h1>Quelle commune voulez-vous contacter ?</h1>
+    <div class="card"><div class="choix-com"><div><label for="pp">Province</label><select id="pp"><option value="">Toute la Wallonie (${COMMUNES.length} communes)</option>${PROVINCES.map(([k,n]) => `<option value="${k}" ${CHOIX.prov===k?"selected":""}>${n} (${COMMUNES.filter(c=>c[2]===k).length})</option>`).join("")}</select></div>
+      <div><label for="pt">Commune</label><input id="pt" type="search" placeholder="Tapez les premières lettres, par exemple Visé" value="${esc(CHOIX.txt)}" autocomplete="off"></div></div>
+      <div id="plist" class="plist"></div></div>
+    <div id="encours"><p class="muted">Chargement de vos communes en cours…</p></div>`;
+  let suivi = {};
+  const dessine = () => {
+    const t = sansAccent(CHOIX.txt).trim(), z = $("#plist"); if(!z) return;
+    if(!t && !CHOIX.prov){ z.innerHTML = `<p class="muted small" style="margin:10px 0 0">Choisissez une province ou tapez un nom.</p>`; return; }
+    const l = COMMUNES.filter(c => (!CHOIX.prov || c[2] === CHOIX.prov) && (!t || sansAccent(c[1]).includes(t)))
+      .sort((a,b) => (sansAccent(b[1]).startsWith(t) - sansAccent(a[1]).startsWith(t)) || a[1].localeCompare(b[1],"fr"));
+    z.innerHTML = l.length ? l.map(c => `<a href="#/commune/${c[0]}"><b>${esc(c[1])}</b><small>${CHOIX.prov ? "" : esc(nomProv(c[2]))}${suivi[c[0]] ? `${CHOIX.prov ? "" : " · "}étape ${suivi[c[0]].e}` : ""}</small></a>`).join("")
+      : `<p class="muted">Aucune commune wallonne ne correspond.</p>`;
+  };
+  $("#pp").onchange = e => { CHOIX.prov = e.target.value; dessine(); };
+  $("#pt").oninput = e => { CHOIX.txt = e.target.value; dessine(); };
+  dessine();
+  try{
+    const [prio, coms, ks, ms] = await Promise.all([ DB.rpc("oc_priorite_communes"), q(DB.from("oc_communes").select("commune_ins,nom,province,site_web,statut")),
+      q(DB.from("oc_commune_contacts").select("*")), q(DB.from("oc_commune_messages").select("id,commune_ins,statut,type_message,created_at,envoye_le").order("created_at", { ascending:false })) ]);
+    if(!$("#encours")) return;
+    const lignes = coms.map(c => { const p = prio.find(r => r.commune_ins === c.commune_ins) || {}, km = ks.filter(k => k.commune_ins === c.commune_ins), mm = ms.filter(m => m.commune_ins === c.commune_ins);
+      return { ...c, p, mm, e: etapeDe(p, km, mm, c.site_web) }; });
+    suivi = Object.fromEntries(lignes.map(l => [l.commune_ins, l])); dessine();
+    const reste = l => { const m = l.mm.find(x => x.statut !== "annulé" && x.type_message !== "relance");
+      return l.e === 1 ? (l.p.detectes ? "Analyse à terminer dans l'Observatoire" : "Étangs à analyser")
+        : l.e === 2 ? pl(l.p.sites_a_verifier_visuellement, "site à vérifier", "sites à vérifier")
+        : l.e === 3 ? "Élu et adresse e-mail à vérifier" : l.e === 4 ? (m ? "Mail en brouillon à finir" : "Mail à préparer")
+        : m && m.statut === "envoyé" ? "Envoyé le " + dateFr(m.envoye_le) : "Mail prêt à envoyer"; };
+    const fini = l => ["rendez-vous","partenaire","sans suite"].includes(l.statut);
+    const act = lignes.filter(l => !fini(l)).sort((a,b) => b.e - a.e || (b.p.score_global||0) - (a.p.score_global||0)), clos = lignes.filter(fini);
+    const ligne = l => `<a class="encours" href="#/commune/${l.commune_ins}"><span class="nm"><b>${esc(l.nom)}</b><small>${esc((l.province||"").replace(/^Province (de |du )/,""))}</small></span>
+      <span class="pas" role="img" aria-label="Étape ${l.e} sur 5">${ETAPES.map((x,i) => `<i class="${i+1<l.e?"ok":i+1===l.e?"on":""}"></i>`).join("")}</span>
+      <span class="rst"><b>${l.e}. ${ETAPES[l.e-1][1]}</b><small>${esc(reste(l))}</small></span><span class="btn">Continuer</span></a>`;
+    $("#encours").innerHTML = `<h2 class="sect">Communes en cours</h2>${act.length ? `<div class="card liste">${act.map(ligne).join("")}</div>` : `<p class="muted">Aucune pour l'instant.</p>`}
+      ${clos.length ? `<h2 class="sect">Terminées</h2><div class="card liste">${clos.map(l => `<a class="encours" href="#/commune/${l.commune_ins}/suivi"><span class="nm"><b>${esc(l.nom)}</b></span><span class="rst">${esc(l.statut)}</span></a>`).join("")}</div>` : ""}`;
+  }catch(e){ if($("#encours")) $("#encours").innerHTML = `<div class="card"><b>Erreur :</b> ${esc(errMsg(e))}</div>`; }
+}
+
+/* ---------------- une commune : cinq étapes ---------------- */
+async function viewCommune(ins, onglet){
+  const ref = COMMUNE(ins);
+  $("#app").innerHTML = `<p class="muted">Chargement de la commune…</p>`;
+  try{ await chargeCommune(ins, ref); }catch(e){ $("#app").innerHTML = `<div class="card"><b>Erreur :</b> ${esc(errMsg(e))}</div>`; return; }
+  $("#app").innerHTML = `<p class="small" style="margin:0"><a href="#/">← Toutes les communes</a></p>
+    <h1>${esc(COM.nom)} <span class="muted prv">${esc((COM.province||"").replace(/^Province (de |du )/,""))}</span></h1>
+    <nav class="etapes" id="otabs" aria-label="Étapes"></nav><div id="consigne"></div><div id="ocontent"></div>`;
+  const e = etapeActuelle(), t = onglet && (ETAPES.some(x => x[0] === onglet) || onglet === "engagements") ? onglet : ETAPES[e-1][0];
+  showOnglet(t);
+}
+async function chargeCommune(ins, ref){
+  const [cs, prio, ks, ms] = await Promise.all([ q(DB.from("oc_communes").select("*").eq("commune_ins", ins)), DB.rpc("oc_priorite_communes"),
+    q(DB.from("oc_commune_contacts").select("*").eq("commune_ins", ins)), q(DB.from("oc_commune_messages").select("id,statut,type_message,objet,created_at,envoye_le").eq("commune_ins", ins).order("created_at", { ascending:false })) ]);
+  if(!cs[0] && !ref) throw new Error("commune inconnue");
+  COM = cs[0] ? { ...cs[0], existe: true } : { commune_ins: ins, nom: ref[1], province: nomProv(ref[2]), statut: "à étudier", site_web: null, existe: false };
+  COM.prio = prio.find(r => r.commune_ins === ins); PARC = { contacts: ks, mails: ms };
+  SITES = cs[0] ? await DB.rpc("oc_sites_commune", { p_ins: ins }) : [];
+  SEL = null; FILTRE = "verifier";
+}
+const etapeActuelle = () => etapeDe(COM.prio, PARC.contacts, PARC.mails, COM.site_web, SITES);
+let ONGLET = "analyse";
+function dessineEtapes(){
+  if(!$("#otabs")) return; const e = etapeActuelle();
+  $("#otabs").innerHTML = ETAPES.map(([k,l], i) => `<button type="button" data-t="${k}" class="${i+1<e?"ok":""}${k===ONGLET?" on":""}" ${k===ONGLET?'aria-current="step"':""}><i>${i+1<e?"✓":i+1}</i><span>${l}</span></button>`).join("");
+  document.querySelectorAll("#otabs button").forEach(b => b.onclick = () => showOnglet(b.dataset.t));
+}
+// après une vérification ou un contact enregistré : l'avancement est relu
+async function majEtapes(){
+  const ins = COM.commune_ins;
+  try{ const [prio, ks, ms, c] = await Promise.all([ DB.rpc("oc_priorite_communes"), q(DB.from("oc_commune_contacts").select("*").eq("commune_ins", ins)),
+      q(DB.from("oc_commune_messages").select("id,statut,type_message,objet,created_at,envoye_le").eq("commune_ins", ins).order("created_at", { ascending:false })), q(DB.from("oc_communes").select("*").eq("commune_ins", ins)) ]);
+    if(COM.commune_ins !== ins) return; COM = { ...COM, ...(c[0]||{}), existe: !!c[0], prio: prio.find(r => r.commune_ins === ins) }; PARC = { contacts: ks, mails: ms };
+    dessineEtapes(); consigne(); }catch(e){ toast(errMsg(e), "ko"); }
+}
+function consigne(){
+  const z = $("#consigne"); if(!z) return; const e = etapeActuelle(), p = COM.prio || {}, i = ETAPES.findIndex(x => x[0] === ONGLET) + 1;
+  const suite = (fait, n) => `<div class="cons ok"><p><b>Étape terminée.</b> ${fait}</p><button class="primary" data-va="${ETAPES[n-1][0]}">${n}. ${ETAPES[n-1][1]}</button></div>`;
+  const dire = t => `<div class="cons"><p>${t}</p></div>`;
+  const attente = i > 1 && i > e && i < 5 ? `<div class="cons att"><p>Il reste d'abord l'étape ${e}. Vous pouvez quand même préparer celle-ci.</p><button data-va="${ETAPES[e-1][0]}">${e}. ${ETAPES[e-1][1]}</button></div>` : "";
+  const T = {
+    sites: e > 2 ? suite(p.publics ? "Tous les étangs publics signalés ont été regardés." : "Aucun étang public n'a été repéré : il n'y a rien à vérifier.", 3) : attente || dire(`<b>${pl(p.sites_a_verifier_visuellement||0, "site à regarder", "sites à regarder")}.</b> Pour chacun, regardez l'image et cliquez sur ce que vous voyez. Le suivant s'ouvre tout seul.`),
+    contacts: e > 3 ? suite("Au moins un échevin a toutes ses informations vérifiées.", 4) : attente || dire(`Ajoutez l'échevin chargé de l'environnement ou de l'eau, puis vérifiez son nom et son adresse e-mail sur le site de la commune. <b>Un seul élu complet suffit.</b>`),
+    courriels: e > 4 ? suite("Le mail est prêt ou déjà envoyé.", 5) : attente || (e === 4 ? dire("Vérifiez le destinataire, puis cliquez sur « Préparer le mail ». Le rapport est créé en même temps. <b>Rien n'est envoyé.</b>") : "") };
+  z.innerHTML = T[ONGLET] || "";
+  z.querySelectorAll("[data-va]").forEach(b => b.onclick = () => showOnglet(b.dataset.va));
+}
+function showOnglet(t){
+  ONGLET = t; history.replaceState(null, "", `#/commune/${COM.commune_ins}/${t}`); dessineEtapes(); consigne();
+  if(MAP && t !== "sites"){ MAP.remove(); MAP = null; }
+  if(!COM.existe && t !== "analyse"){ $("#ocontent").innerHTML = `<div class="card"><p>Commencez par l'étape 1 : la commune sera ajoutée à votre prospection.</p><button class="primary" id="va1">1. Analyser les étangs</button></div>`; $("#va1").onclick = () => showOnglet("analyse"); return; }
+  ({ analyse: ongletAnalyse, sites: ongletSitesGuide, contacts: ongletContactsGuide, engagements: ongletEngagements, courriels: ongletCourriels, suivi: ongletSuivi })[t]();
+}
+
+/* ---- étape 1 : analyse dans l'Observatoire, puis transfert ---- */
+function ongletAnalyse(){
+  const ref = COMMUNE(COM.commune_ins), n = SITES.length, a = SITES.filter(s => s.situation).length, p = COM.prio || {}, e = etapeActuelle();
+  const lien = "https://observatoire.aquiklin.be/#commune=" + encodeURIComponent(COM.commune_ins) + (ref ? "&province=" + ref[2] : "");
+  $("#ocontent").innerHTML = `${n ? `<div class="kpi" style="margin-bottom:14px"><div><b>${fmt(n)}</b>étangs repérés</div><div><b>${fmt(a)}</b>analysés</div><div><b>${fmt(p.publics)}</b>publics ou probables</div><div><b>${fmt(p.publics_probleme)}</b>publics à problème</div></div>` : ""}
+    ${e > 1 ? `<div class="cons ok"><p><b>Étape terminée.</b> Les étangs de ${esc(COM.nom)} sont dans l'outil.</p><button class="primary" id="suite1">${e > 2 ? `Aller à l'étape ${e}` : "2. Vérifier les sites"}</button></div>` : n && a < n ? `<div class="cons att"><p>${pl(n - a, "étang n'est pas encore analysé", "étangs ne sont pas encore analysés")}. Relancez l'analyse dans l'Observatoire, puis récupérez de nouveau les étangs.</p></div>` : ""}
+    <div class="card"><ol class="faire">
+      <li><div><b>Ouvrez l'Observatoire</b><p>Il s'ouvre dans un nouvel onglet, avec ${esc(COM.nom)} déjà choisie. Cliquez sur « ▶ Analyser la commune » et gardez l'onglet ouvert jusqu'à la fin. Une grande commune peut prendre longtemps.</p><a class="btn ${e===1&&!n?"primary":""}" href="${lien}" target="_blank" rel="noopener">Ouvrir l'Observatoire ↗</a></div></li>
+      <li><div><b>Récupérez les étangs</b><p>Quand l'analyse est finie, revenez ici. Vous pouvez recommencer à tout moment : vos vérifications sont conservées.</p><button id="recup" class="${e===1?"primary":""}">Récupérer les étangs analysés</button> <span id="recmsg" class="small"></span></div></li></ol></div>`;
+  if($("#suite1")) $("#suite1").onclick = () => showOnglet(ETAPES[(e > 2 ? e : 2) - 1][0]);
+  $("#recup").onclick = async () => { const b = $("#recup"); b.disabled = true; $("#recmsg").textContent = "Transfert en cours…";
+    try{
+      if(!COM.existe) await q(DB.from("oc_communes").insert({ commune_ins: COM.commune_ins, nom: COM.nom, province: COM.province }));
+      await ajouteStations();
+      await DB.rpc("oc_qualifier_et_exclure", { p_ins: COM.commune_ins });
+      const avant = SITES.length; await chargeCommune(COM.commune_ins, ref);
+      if(!SITES.length) toast(`Aucun étang trouvé pour ${COM.nom}. L'analyse est-elle terminée dans l'Observatoire ?`, "ko");
+      else toast(SITES.length > avant ? pl(SITES.length - avant, "étang ajouté", "étangs ajoutés") : "Les données sont à jour", "ok");
+      showOnglet("analyse");
+    }catch(er){ toast(errMsg(er), "ko"); b.disabled = false; $("#recmsg").textContent = ""; } };
+}
+// stations d'épuration de toute la Wallonie : ajoutées une seule fois, pour écarter leurs bassins partout
+let STATIONS_OK = false;
+async function ajouteStations(){
+  if(STATIONS_OK || !STATIONS.length) return;
+  const deja = new Set((await q(DB.from("oc_stations_epuration").select("osm_id"))).map(s => s.osm_id)), neuf = STATIONS.filter(s => !deja.has(s[0]));
+  if(neuf.length) await q(DB.from("oc_stations_epuration").insert(neuf.map(s => ({ osm_id: s[0], nom: s[1], exploitant: s[2], lat: s[3], lon: s[4],
+    source: "OpenStreetMap (man_made=wastewater_plant), © contributeurs OSM, ODbL", recupere_le: "2026-12-31" }))));
+  STATIONS_OK = true;
+}
+
+/* ---- étape 2 : un site après l'autre ---- */
+function ongletSites(){   // la réponse à côté de l'image, la liste en dessous
+  ongletSitesBase();
+  const d = $("#sdetail"), carte = $("#slist").closest(".card"); carte.before(d); d.classList.add("reponse");
+  const g = d.closest(".grid"); g.after(carte);
+  if(!SITES.filter(FILTRES[FILTRE][1]).length) d.innerHTML = `<p class="muted">Aucun site à afficher ici. Choisissez un autre filtre dans la liste.</p>`;
+}
+function ongletSitesGuide(){ ongletSites(); const id = premierSite(); if(id) selectSite(id); }
+const premierSite = () => { const el = document.querySelector("#slist .site"); return el && el.dataset.id; };
+async function siteSuivant(){ FILTRE = "verifier"; ongletSites(); const id = premierSite(); if(id) selectSite(id); await majEtapes(); }
+
+/* ---- étape 3 ---- */
+async function ongletContactsGuide(){
+  await ongletContacts(); const z = $("#ocontent"); if(!z || ONGLET !== "contacts") return;
+  const g = x => "https://www.google.com/search?q=" + encodeURIComponent(x);
+  z.insertAdjacentHTML("afterbegin", `<div class="card aides"><b>Pour trouver l'élu :</b> ${COM.site_web ? `<a class="btn" href="${esc(COM.site_web)}" target="_blank" rel="noopener">Site de la commune ↗</a>` : `<a class="btn" href="${g("site officiel commune " + COM.nom)}" target="_blank" rel="noopener">Chercher le site officiel ↗</a>`}
+    <a class="btn" href="${g("collège communal " + COM.nom + " échevin environnement")}" target="_blank" rel="noopener">Chercher le collège communal ↗</a>${COM.site_web ? "" : `<p class="small">Collez d'abord l'adresse du site officiel dans la case ci-dessous et enregistrez-la : elle sert à contrôler les adresses e-mail.</p>`}</div>`);
+  z.insertAdjacentHTML("beforeend", `<p class="small"><a href="#/commune/${esc(COM.commune_ins)}/engagements" id="eng">Voir les engagements environnementaux de la commune (facultatif)</a></p>`);
+  $("#eng").onclick = ev => { ev.preventDefault(); showOnglet("engagements"); };
+}
+
+/* ---- étape 5 ---- */
+function ongletSuivi(){
+  const m = PARC.mails.find(x => x.statut === "envoyé" && x.type_message !== "relance") || PARC.mails.find(x => x.statut === "validé") || PARC.mails.find(x => x.statut === "brouillon");
+  const quoi = !m ? ["Aucun mail n'est préparé.", "4. Préparer le mail", null] : m.statut === "envoyé" ? [`Mail envoyé le ${dateFr(m.envoye_le)}. Si le rapport n'est pas consulté après 8 à 10 jours, préparez une relance.`, "Ouvrir le mail et la relance", m.id]
+    : m.statut === "validé" ? ["Le mail est prêt. Copiez-le dans votre messagerie, envoyez-le, puis cliquez sur « J'ai envoyé ce mail ».", "Ouvrir le mail à envoyer", m.id] : ["Le mail est encore en brouillon. Relisez-le, faites les deux tests, puis marquez-le « prêt à envoyer ».", "Relire le brouillon", m.id];
+  $("#ocontent").innerHTML = `<div class="card"><p>${quoi[0]}</p><button class="primary" id="sm">${quoi[1]}</button></div>
+    <div class="card"><h2>Et après ?</h2><label for="cst">Où en êtes-vous avec ${esc(COM.nom)} ?</label><select id="cst" style="max-width:260px">${STATUTS_COM.map(s => `<option ${s===COM.statut?"selected":""}>${s}</option>`).join("")}</select>
+      <p class="small muted">Pour noter une réponse ou une date de rendez-vous, ajoutez la commune à une <a href="#/campagne">campagne</a>.</p></div>`;
+  $("#sm").onclick = () => quoi[2] ? location.hash = "#/courriel/" + quoi[2] : showOnglet("courriels");
+  $("#cst").onchange = async e => { try{ await q(DB.from("oc_communes").update({ statut: e.target.value }).eq("commune_ins", COM.commune_ins)); COM.statut = e.target.value; toast("Enregistré", "ok"); }catch(er){ toast(errMsg(er), "ko"); } };
+}
+
+/* ---- campagne : toutes les communes ---- */
+const optionsCommunes = dans => PROVINCES.map(([k,n]) => `<optgroup label="${n}">${COMMUNES.filter(c => c[2] === k && !dans.has(c[0])).sort((a,b) => a[1].localeCompare(b[1],"fr")).map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join("")}</optgroup>`).join("");
+async function assureCommune(ins){ const c = COMMUNE(ins); if(!c) return; const d = await q(DB.from("oc_communes").select("commune_ins").eq("commune_ins", ins)); if(!d.length) await q(DB.from("oc_communes").insert({ commune_ins: ins, nom: c[1], province: nomProv(c[2]) })); }
+
+/* ---------------- aide ---------------- */
+function viewAide(){
+  const D = ["Ouvrez l'Observatoire depuis l'outil, lancez l'analyse de la commune, puis cliquez sur « Récupérer les étangs analysés ».",
+    "Pour chaque étang signalé, regardez l'image aérienne et cliquez sur ce que vous voyez. Les stations d'épuration proches sont écartées automatiquement.",
+    "Ajoutez l'échevin concerné. Vérifiez son nom, sa fonction, sa compétence et son adresse e-mail sur le site de la commune. Le bourgmestre peut être mis en copie.",
+    "L'outil crée le rapport, son lien et le mail. Relisez, testez le lien et le bouton de contact, puis cliquez sur « PRÊT À ENVOYER ».",
+    "Copiez le mail dans votre messagerie et envoyez-le vous-même. Cliquez ensuite sur « J'ai envoyé ce mail » pour suivre la consultation du rapport."];
+  $("#app").innerHTML = `<h1>Aide</h1><div class="card"><p>Chaque commune suit cinq étapes. L'outil ouvre toujours celle où vous en êtes, et vous pouvez revenir en arrière quand vous voulez.</p>
+    <ol class="faire">${ETAPES.map((x,i) => `<li><div><b>${x[1]}</b><p>${D[i]}</p></div></li>`).join("")}</ol>
+    <p class="small"><b>Communes couvertes :</b> les ${COMMUNES.length} communes de Wallonie. Bruxelles et la Flandre n'en font pas partie, car les images et les cartes utilisées sont celles du Service public de Wallonie.</p>
+    <p class="small"><b>Chiffres officiels :</b> ils se valident dans « Réglages ». Seuls les chiffres validés sont cités dans les mails.</p>
+    <p class="muted small">L'outil n'envoie jamais de mail à votre place. Version ${esc(CFG.VERSION)}.</p></div>`;
 }
 
 boot();
